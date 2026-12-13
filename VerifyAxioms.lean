@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
 import HypercubeGassmann
+import HypercubeGassmann.Stage2BalancedQ4
+import HypercubeGassmann.Stage3GeneralParity
 import Lean
 
 /-!

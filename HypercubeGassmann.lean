@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Benjamin Stanley Frohman
 -/
 import HypercubeGassmann.Stage2BalancedQ4
+import HypercubeGassmann.Stage3GeneralParity
 import Mathlib.GroupTheory.Perm.Cycle.Concrete
 import Mathlib.Data.Fin.Basic
 import Mathlib.Tactic.FinCases
@@ -18,6 +19,8 @@ import Mathlib.Tactic.FinCases
   Hamiltonian cycle on Q₄ with exact (4, 4, 4, 4) bit-flip balance.
 - The minimal 5-splice construction and the bipartition parity obstruction live in
   `HypercubeGassmann/Stage2BalancedQ4.lean` (namespace `HypercubeGassmann.Stage2`).
+- Stage 3, the parity obstruction on arbitrary Q_{2^m}, lives in
+  `HypercubeGassmann/Stage3GeneralParity.lean` (namespace `HypercubeGassmann.Stage3`).
 -/
 
 namespace HypercubeGassmann

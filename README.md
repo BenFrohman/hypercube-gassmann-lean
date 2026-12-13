@@ -15,6 +15,16 @@ by Benjamin Stanley Frohman (Independent Researcher, Texas, United States; ORCID
 - Zero `sorry` / `admit` / `native_decide` / custom `axiom`; every theorem depends only on `propext`, `Classical.choice`, `Quot.sound` (checked by [`VerifyAxioms.lean`](VerifyAxioms.lean) in CI).
 - Paper source: [`paper/hypercube-gassmann.tex`](paper/hypercube-gassmann.tex) (PDF built by the `paper-pdf` workflow artifact).
 
+## Modules
+
+| Module | Namespace | Content | Theorems audited |
+|---|---|---|---|
+| `HypercubeGassmann.lean` | `HypercubeGassmann` | Stage 1 (involution generation of C₄) and Stage 2a (torus lift) | 17 |
+| `HypercubeGassmann/Stage2BalancedQ4.lean` | `HypercubeGassmann.Stage2` | Stage 2b (parity obstruction, minimal 5-splice (4,4,4,4) cycle) | 13 |
+| `HypercubeGassmann/Stage3GeneralParity.lean` | `HypercubeGassmann.Stage3` | Stage 3 (spectrum–parity barrier on every Q_{2^m}) | 8 |
+
+**38 theorems** in total, each printed as `[PASS]` by `VerifyAxioms.lean`.
+
 ## Results
 
 ### Stage 1: involution generation of C₄ (`HypercubeGassmann.lean`)
@@ -55,8 +65,21 @@ With σa = (0 1)(2 3) and σb = (1 2)(4 5) in `Equiv.Perm (Fin 7)` and P = σa �
 | `induced_even_walk_eq` | the 5-splice permutation of `Fin 8` has sign -1 and equals M₂ ∘ M₁ on E |
 | `induced_even_cycle` | that return map is the 8-cycle (0 6 15 5 3 10 9 12) |
 
+### Stage 3: parity obstruction on arbitrary Q_{2^m} (`HypercubeGassmann/Stage3GeneralParity.lean`)
+
+| Theorem | Statement |
+|---|---|
+| `sign_applySplices` | k face-splices multiply the sign by (-1)^k (any finite type) |
+| `base_sign_Qn` | (-1)^(2^(n-2)) = 1 for n ≥ 3 (base return map on E_n is even) |
+| `hamiltonian_sign_Qn` | (-1)^(2^(n-1) - 1) = -1 for n ≥ 2 (a 2^(n-1)-cycle is odd) |
+| `no_even_splice_hamiltonian` | an even number of splices never turns an even permutation into an odd one |
+| `kSpec_edge_budget` | 2 · kSpec m = (2^m - 2) · 2^(2^m - m), where kSpec m = (2^m - 2) · 2^(2^m - m - 1) |
+| `kSpec_even` | kSpec m is even for m ≥ 2 |
+| `no_kSpec_splice_hamiltonian` | exactly kSpec m splices never reach an odd permutation |
+| `kSpec_values` | kSpec 2 = 4, kSpec 3 = 96, kSpec 4 = 28672 (lower bounds 5, 97, 28673) |
+
 Existence of balanced Gray codes is classical (Robinson–Cohn 1981; Wagner–West 1991; Bhat–Savage 1996).
-The contribution here is the involution-conjugation face-splice parity obstruction (minimality of 5 splices) and the zero-`sorry` Lean 4 formalization. The edge-counting step (at least 4 splices are needed) is proved on paper in the manuscript.
+The contribution here is the involution-conjugation face-splice parity obstruction (minimality of 5 splices) and the zero-`sorry` Lean 4 formalization. The edge-counting steps (at least 4 splices for Q₄, at least kSpec m splices for Q_{2^m}) are proved on paper in the manuscript.
 
 ## Build
 
