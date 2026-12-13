@@ -1,8 +1,9 @@
 Hypercube Gassmann: Dihedral Involution Generation and Multi-Spliced Balanced
 Traversals on Hypercubes
-Copyright 2026 Benjamin Stanley Frohman
+Copyright (c) 2026 Benjamin Stanley Frohman
 ORCID: https://orcid.org/0009-0006-7068-3718
 Independent Researcher, Texas, United States
+DOI: https://doi.org/10.5281/zenodo.25140593
 
 Licensing:
 - Lean 4 source code (HypercubeGassmann.lean, HypercubeGassmann/*.lean,

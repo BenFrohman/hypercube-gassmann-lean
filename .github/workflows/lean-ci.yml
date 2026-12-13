@@ -46,6 +46,22 @@ jobs:
           lake env lean VerifyAxioms.lean 2>&1 | tee axioms.log
           grep -q '^\[SUMMARY\]' axioms.log
           if grep -q '^\[FAIL\]' axioms.log; then exit 1; fi
+          grep -q "depends on axioms" axioms.log
+          if grep -q 'sorryAx' axioms.log; then echo "sorryAx found"; exit 1; fi
+
+      - name: Kernel replay with lean4checker (v4.22.0)
+        run: |
+          set -o pipefail
+          git clone --depth 1 --branch v4.22.0 https://github.com/leanprover/lean4checker "$RUNNER_TEMP/lean4checker"
+          (cd "$RUNNER_TEMP/lean4checker" && git rev-parse HEAD && lake build lean4checker) 2>&1 | tee leanchecker.log
+          for m in HypercubeGassmann HypercubeGassmann.Stage2BalancedQ4 HypercubeGassmann.Stage3GeneralParity HypercubeGassmann.MinimalityBridge HypercubeGassmann.Semantics VerifyAxioms; do
+            echo "== lean4checker $m" | tee -a leanchecker.log
+            lake env "$RUNNER_TEMP/lean4checker/.lake/build/bin/lean4checker" "$m" 2>&1 | tee -a leanchecker.log
+            echo "[OK] $m replayed by the Lean kernel" | tee -a leanchecker.log
+          done
+
+      - name: Record lake-manifest.json checksum
+        run: sha256sum lake-manifest.json | tee lake-manifest.sha256
 
       - name: Upload build and axiom logs
         if: always()
@@ -55,3 +71,6 @@ jobs:
           path: |
             build.log
             axioms.log
+            leanchecker.log
+            lake-manifest.json
+            lake-manifest.sha256

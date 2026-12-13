@@ -1,0 +1,110 @@
+{
+  "paper": "paper/hypercube-gassmann.tex",
+  "paper_sha256": "527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090",
+  "semantics_file": "HypercubeGassmann/Semantics.lean",
+  "toolchain": "leanprover/lean4:v4.22.0",
+  "mathlib_rev": "79e94a093aff4a60fb1b1f92d9681e407124c2ca",
+  "status": "pending author approval",
+  "approver": null,
+  "entries": [
+    {
+      "id": "prop_2_2",
+      "paper_location": "Proposition 2.2 (prop:gassmann-c4)",
+      "paper_claim": "HypercubeGassmann.Semantics.paper_claim_prop_2_2",
+      "formal_claim": "HypercubeGassmann.Semantics.formal_claim_prop_2_2",
+      "correspondence": "HypercubeGassmann.Semantics.intended_correspondence_prop_2_2",
+      "holds": "HypercubeGassmann.Semantics.paper_claim_prop_2_2_holds",
+      "status": "ready for author approval"
+    },
+    {
+      "id": "prop_dihedral",
+      "paper_location": "Proposition 2.3 (prop:dihedral)",
+      "paper_claim": "HypercubeGassmann.Semantics.paper_claim_prop_dihedral",
+      "formal_claim": "HypercubeGassmann.Semantics.formal_claim_prop_dihedral",
+      "correspondence": "HypercubeGassmann.Semantics.intended_correspondence_prop_dihedral",
+      "holds": "HypercubeGassmann.Semantics.paper_claim_prop_dihedral_holds",
+      "status": "ready for author approval"
+    },
+    {
+      "id": "sec_2_1",
+      "paper_location": "Section 2.1 (sigma actions on Q_2, reflected Gray spectrum (8,4,2,2))",
+      "paper_claim": "HypercubeGassmann.Semantics.paper_claim_sec_2_1",
+      "formal_claim": "HypercubeGassmann.Semantics.formal_claim_sec_2_1",
+      "correspondence": "HypercubeGassmann.Semantics.intended_correspondence_sec_2_1",
+      "holds": "HypercubeGassmann.Semantics.paper_claim_sec_2_1_holds",
+      "status": "ready for author approval"
+    },
+    {
+      "id": "thm_torus",
+      "paper_location": "Theorem 3.2 (thm:torus)",
+      "paper_claim": "HypercubeGassmann.Semantics.paper_claim_thm_torus",
+      "formal_claim": "HypercubeGassmann.Semantics.formal_claim_thm_torus",
+      "correspondence": "HypercubeGassmann.Semantics.intended_correspondence_thm_torus",
+      "holds": "HypercubeGassmann.Semantics.paper_claim_thm_torus_holds",
+      "status": "ready for author approval"
+    },
+    {
+      "id": "lem_splice_sign",
+      "paper_location": "Lemma 4.2 (lem:splice-sign)",
+      "paper_claim": "HypercubeGassmann.Semantics.paper_claim_lem_splice_sign",
+      "formal_claim": "HypercubeGassmann.Semantics.formal_claim_lem_splice_sign",
+      "correspondence": "HypercubeGassmann.Semantics.intended_correspondence_lem_splice_sign",
+      "holds": "HypercubeGassmann.Semantics.paper_claim_lem_splice_sign_holds",
+      "status": "ready for author approval"
+    },
+    {
+      "id": "thm_ham_iff",
+      "paper_location": "Theorem 4.3 (thm:ham-iff)",
+      "paper_claim": "HypercubeGassmann.Semantics.paper_claim_thm_ham_iff",
+      "formal_claim": "HypercubeGassmann.Semantics.formal_claim_thm_ham_iff",
+      "correspondence": "HypercubeGassmann.Semantics.intended_correspondence_thm_ham_iff",
+      "holds": "HypercubeGassmann.Semantics.paper_claim_thm_ham_iff_holds",
+      "status": "ready for author approval"
+    },
+    {
+      "id": "thm_parity",
+      "paper_location": "Theorem 4.4 (thm:parity)",
+      "paper_claim": "HypercubeGassmann.Semantics.paper_claim_thm_parity",
+      "formal_claim": "HypercubeGassmann.Semantics.formal_claim_thm_parity",
+      "correspondence": "HypercubeGassmann.Semantics.intended_correspondence_thm_parity",
+      "holds": "HypercubeGassmann.Semantics.paper_claim_thm_parity_holds",
+      "status": "ready for author approval"
+    },
+    {
+      "id": "thm_five",
+      "paper_location": "Theorems 4.5 and 4.6 (thm:five-minimal, thm:five-explicit)",
+      "paper_claim": "HypercubeGassmann.Semantics.paper_claim_thm_five",
+      "formal_claim": "HypercubeGassmann.Semantics.formal_claim_thm_five",
+      "correspondence": "HypercubeGassmann.Semantics.intended_correspondence_thm_five",
+      "holds": "HypercubeGassmann.Semantics.paper_claim_thm_five_holds",
+      "status": "ready for author approval"
+    },
+    {
+      "id": "tab_splices",
+      "paper_location": "Table 1 (tab:splices)",
+      "paper_claim": "HypercubeGassmann.Semantics.paper_claim_tab_splices",
+      "formal_claim": "HypercubeGassmann.Semantics.formal_claim_tab_splices",
+      "correspondence": "HypercubeGassmann.Semantics.intended_correspondence_tab_splices",
+      "holds": "HypercubeGassmann.Semantics.paper_claim_tab_splices_holds",
+      "status": "ready for author approval"
+    },
+    {
+      "id": "thm_general",
+      "paper_location": "Theorem 5.1 (thm:general-parity)",
+      "paper_claim": "HypercubeGassmann.Semantics.paper_claim_thm_general",
+      "formal_claim": "HypercubeGassmann.Semantics.formal_claim_thm_general",
+      "correspondence": "HypercubeGassmann.Semantics.intended_correspondence_thm_general",
+      "holds": "HypercubeGassmann.Semantics.paper_claim_thm_general_holds",
+      "status": "ready for author approval"
+    },
+    {
+      "id": "tab_general",
+      "paper_location": "Section 5 opening and Table 2 (tab:general)",
+      "paper_claim": "HypercubeGassmann.Semantics.paper_claim_tab_general",
+      "formal_claim": "HypercubeGassmann.Semantics.formal_claim_tab_general",
+      "correspondence": "HypercubeGassmann.Semantics.intended_correspondence_tab_general",
+      "holds": "HypercubeGassmann.Semantics.paper_claim_tab_general_holds",
+      "status": "ready for author approval"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Copyright (c) 2026 Benjamin Stanley Frohman. Released under Apache 2.0 (see LICENSE).
 name = "HypercubeGassmann"
-defaultTargets = ["HypercubeGassmann"]
+defaultTargets = ["HypercubeGassmann", "VerifyAxioms"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,7 @@ rev = "v4.22.0"
 
 [[lean_lib]]
 name = "HypercubeGassmann"
+roots = ["HypercubeGassmann", "HypercubeGassmann.Stage2BalancedQ4", "HypercubeGassmann.Stage3GeneralParity", "HypercubeGassmann.MinimalityBridge", "HypercubeGassmann.Semantics"]
+
+[[lean_lib]]
+name = "VerifyAxioms"

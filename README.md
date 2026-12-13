@@ -6,6 +6,7 @@
 [![Paper: CC BY 4.0](https://img.shields.io/badge/paper-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-a6ce39.svg)](https://orcid.org/0009-0006-7068-3718)
 [![Lean](https://img.shields.io/badge/Lean-v4.22.0-informational.svg)](lean-toolchain)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25140593.svg)](https://doi.org/10.5281/zenodo.25140593)
 
 Lean 4 formalization and manuscript for **Dihedral Involution Generation and Multi-Spliced Balanced Traversals on Hypercubes**
 by Benjamin Stanley Frohman (Independent Researcher, Texas, United States; ORCID [0009-0006-7068-3718](https://orcid.org/0009-0006-7068-3718)).
@@ -13,17 +14,21 @@ by Benjamin Stanley Frohman (Independent Researcher, Texas, United States; ORCID
 - Lean toolchain: `leanprover/lean4:v4.22.0` (pinned in [`lean-toolchain`](lean-toolchain))
 - Mathlib: `v4.22.0` (rev `79e94a093aff4a60fb1b1f92d9681e407124c2ca`, pinned in `lake-manifest.json`)
 - Zero `sorry` / `admit` / `native_decide` / custom `axiom`; every theorem depends only on `propext`, `Classical.choice`, `Quot.sound` (checked by [`VerifyAxioms.lean`](VerifyAxioms.lean) in CI).
+- DOI: [10.5281/zenodo.25140593](https://doi.org/10.5281/zenodo.25140593)
+- Kernel replay: every module, plus `VerifyAxioms`, is re-checked in CI by [`lean4checker`](https://github.com/leanprover/lean4checker) (tag `v4.22.0`); the `lean-build-and-axioms` artifact carries `build.log`, `axioms.log`, `leanchecker.log`, `lake-manifest.json` and its sha256.
 - Paper source: [`paper/hypercube-gassmann.tex`](paper/hypercube-gassmann.tex) (PDF built by the `paper-pdf` workflow artifact).
 
 ## Modules
 
 | Module | Namespace | Content | Theorems audited |
 |---|---|---|---|
-| `HypercubeGassmann.lean` | `HypercubeGassmann` | Stage 1 (involution generation of C₄) and Stage 2a (torus lift) | 17 |
-| `HypercubeGassmann/Stage2BalancedQ4.lean` | `HypercubeGassmann.Stage2` | Stage 2b (parity obstruction, minimal 5-splice (4,4,4,4) cycle) | 13 |
+| `HypercubeGassmann.lean` | `HypercubeGassmann` | Stage 1 (involution generation of C₄, order 4, dihedral group of order 8, reflected Gray spectrum) and Stage 2a (torus lift) | 36 |
+| `HypercubeGassmann/Stage2BalancedQ4.lean` | `HypercubeGassmann.Stage2` | Stage 2b (parity obstruction, explicit 5-splice (4,4,4,4) cycle) | 13 |
 | `HypercubeGassmann/Stage3GeneralParity.lean` | `HypercubeGassmann.Stage3` | Stage 3 (spectrum–parity barrier on every Q_{2^m}) | 8 |
+| `HypercubeGassmann/MinimalityBridge.lean` | `HypercubeGassmann.Bridge` | splice-to-permutation reduction, Hamiltonian return map, base sign, edge counting, end-to-end lower bound, exact minimum 5 on Q₄ | 43 |
+| `HypercubeGassmann/Semantics.lean` | `HypercubeGassmann.Semantics` | Truth Gate lock: one independent transcription per paper claim, proved from the formal theorems (11 entries) | 33 |
 
-**38 theorems** in total, each printed as `[PASS]` by `VerifyAxioms.lean`.
+**133 theorems** in total, each printed as `[PASS]` by `VerifyAxioms.lean`, which then prints `#print axioms` for the headline theorems of every module. The lock entries are listed in [`truth-gate.lock.json`](truth-gate.lock.json).
 
 ## Results
 
@@ -38,6 +43,10 @@ With σa = (0 1)(2 3) and σb = (1 2)(4 5) in `Equiv.Perm (Fin 7)` and P = σa �
 | `bcds_H1_product_pow_four_eq_one` | P ^ 4 = 1 |
 | `bcds_H1_Q2_balanced` | the orbit transitions are [1, 2, 1, 2], all Q₂ edges ((2,2)-balanced) |
 | `orbit4_eq_g4` | [P⁰ 0, P¹ 0, P² 0, P³ 0] = [0, 1, 3, 2] |
+| `bcds_H1_orderOf_eq_four` | orderOf P = 4 |
+| `bcds_H1_dihedral_order_eight` | σa² = 1, σb² = 1, ord P = 4, σa P σa = P⁻¹, \|⟨σa, σb⟩\| = 8 (dihedral of order 8) |
+| `bcds_H1_sigma_actions` | σa acts as x ↦ x ⊕ 1 on {0,1,2,3}; σb restricts to (1 2) |
+| `reflectedGray4_spectrum` | the reflected Gray code k ↦ k ⊕ ⌊k/2⌋ is Hamiltonian on Q₄ with spectrum (8,4,2,2) |
 
 ### Stage 2a: product-torus lift Φ(r, c) = 4 g(r) + g(c) (`HypercubeGassmann.lean`)
 
@@ -78,8 +87,29 @@ With σa = (0 1)(2 3) and σb = (1 2)(4 5) in `Equiv.Perm (Fin 7)` and P = σa �
 | `no_kSpec_splice_hamiltonian` | exactly kSpec m splices never reach an odd permutation |
 | `kSpec_values` | kSpec 2 = 4, kSpec 3 = 96, kSpec 4 = 28672 (lower bounds 5, 97, 28673) |
 
+### Minimality bridge (`HypercubeGassmann/MinimalityBridge.lean`)
+Bipartite perfect matchings M₁, M₂ on a finite type with even side E; return map P|_E = M₂ ∘ M₁ restricted to E.
+
+| Theorem | Statement |
+|---|---|
+| `returnMap_splice_right`, `returnMap_splice_left` | splicing M₁ (resp. M₂) by τ = (u v), u, v ∈ E, gives P\|_E ∘ τ (resp. τ ∘ P\|_E) |
+| `sign_returnMap_foldl` | k splices multiply the sign of P\|_E by (−1)^k |
+| `hamiltonian_iff_returnMap_cycle` | for \|E\| ≥ 2: M₁ ∪ M₂ is one Hamiltonian cycle iff P\|_E is a cycle with full support |
+| `hamiltonian_sign`, `sign_returnMap_hamiltonian_Qn` | then sign P\|_E = −(−1)^\|E\|; on Q_n (n ≥ 2) it is −1 |
+| `card_evenVertices` | \|E_n\| = 2^(n−1) |
+| `sign_returnMap_base` | base pair (bit-0, bit-1 matchings) has sign +1 for n ≥ 3 |
+| `hamiltonian_splice_count_odd` | for n ≥ 3 every Hamiltonian splice sequence has odd length |
+| `nonBaseEdges_foldl_le` | k splices create at most 2k non-base edges |
+| `nonBaseEdges_of_totallyBalanced` | a totally balanced matching pair on Q_{2^m} has exactly 2 · kSpec m non-base edges |
+| `splice_lower_bound_Qpow` | m ≥ 2: every splice sequence reaching a totally balanced Hamiltonian cycle on Q_{2^m} has length ≥ kSpec m + 1 |
+| `five_is_exact_minimum_Q4` | on Q₄: at least 5 splices are needed, and an explicit 5-splice sequence attains it |
+| `fiveSplices_spectra`, `fiveSplices_signs`, `fiveSplices_edges` | Table 1 of the paper (spectra and signs after each step) |
+| `dvd_two_pow_self_iff` | n ∣ 2^n ↔ n = 2^m |
+
+Splices in Lean are arbitrary transpositions of two even vertices, so the lower bounds hold in particular for face-splices.
+
 Existence of balanced Gray codes is classical (Robinson–Cohn 1981; Wagner–West 1991; Bhat–Savage 1996).
-The contribution here is the involution-conjugation face-splice parity obstruction (minimality of 5 splices) and the zero-`sorry` Lean 4 formalization. The edge-counting steps (at least 4 splices for Q₄, at least kSpec m splices for Q_{2^m}) are proved on paper in the manuscript.
+The contribution here is the involution-conjugation splice parity obstruction, the end-to-end splice lower bound, the exact minimum of 5 splices on Q₄, and the zero-`sorry` Lean 4 formalization of all of them.
 
 ## Build
 
@@ -95,4 +125,4 @@ Paper: `cd paper && pdflatex hypercube-gassmann.tex && pdflatex hypercube-gassma
 ## License
 
 Code: Apache License 2.0 ([LICENSE](LICENSE)). Manuscript: CC BY 4.0. See [NOTICE](NOTICE).
-Copyright 2026 Benjamin Stanley Frohman.
+Copyright (c) 2026 Benjamin Stanley Frohman.
