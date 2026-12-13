@@ -1,0 +1,272 @@
+% Copyright (c) 2026 Benjamin Stanley Frohman.
+% This manuscript is licensed under the Creative Commons Attribution 4.0
+% International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\sloppy
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+
+\title{Dihedral Involution Generation and Multi-Spliced Balanced Traversals on Hypercubes}
+\author{Benjamin Stanley Frohman\\
+\small Independent Researcher, Texas, United States\\
+\small ORCID: \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}}
+\date{12 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We show that the fundamental $2$-cube cycle $C_4=(0\to1\to3\to2\to0)$ arises as the restricted orbit of the product of two involutions $\sigma_a=(0\;1)(2\;3)$ and $\sigma_b=(1\;2)(4\;5)$ in $S_7$, and we lift it to totally balanced Hamiltonian cycles on $Q_4$ in two ways: by a product-torus embedding, and by elementary involution-conjugation face-splices applied to four parallel copies of $C_4$. For the face-splice construction we prove a bipartition parity obstruction: every even number of face-splices, in particular four, leaves the even-bipartition return map an even permutation, so it cannot be the $8$-cycle a Hamiltonian cycle requires; together with an edge-counting bound this makes five face-splices the exact minimum, and we exhibit an explicit five-splice $(4,4,4,4)$ cycle. All finite statements, the parity obstruction and both constructions are machine-checked in Lean~4 (toolchain \lean{leanprover/lean4:v4.22.0}) with zero \lean{sorry} and only the standard axioms \lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}.
+\end{abstract}
+
+\section{Background and Contribution}
+A Gray code (Hamiltonian cycle) on the hypercube $Q_n$ is \emph{totally balanced} when every coordinate is flipped the same number of times, $2^n/n$, around the cycle. The existence of balanced Gray codes is classical and is not claimed here: Robinson and Cohn~\cite{RobinsonCohn1981} constructed balanced cycles in small dimensions including $n=4$ by subsequence splicing; Wagner and West~\cite{WagnerWest1991} constructed totally balanced Gray codes for every $n=2^k$; and Bhat and Savage~\cite{BhatSavage1996} settled the existence of balanced Gray codes for every $n$. In particular a $(4,4,4,4)$ Hamiltonian cycle on $Q_4$ is known to exist.
+
+The contribution of this paper is (i) the description of $C_4$ and its $Q_4$ lifts through involution products and involution conjugation, (ii) the bipartition parity obstruction for involution-conjugation face-splices, which shows that four face-splices of four parallel copies of $C_4$ never suffice and makes five splices the exact minimum, and (iii) a zero-\lean{sorry} Lean~4 formalization of these statements.
+
+\section{Algebraic Generation of the Base 4-Cycle via Involution Products}
+
+Rather than constructing binary unit-distance cycles recursively via string reflection, we observe that the fundamental $2$-dimensional hypercube cycle $C_4 = (0 \to 1 \to 3 \to 2 \to 0)$ arises naturally as the restricted orbit of a product of two non-commuting involutions in the symmetric group $S_7$.
+
+\begin{definition}[Base Involution Pair]
+Let $\Omega = \{0, 1, 2, 3, 4, 5, 6\}$ denote the index set $\mathrm{Fin}(7)$. Define two involutions $\sigma_a, \sigma_b \in \mathrm{Sym}(\Omega)$ of cycle type $2^2 1^3$:
+\[
+\sigma_a = (0\;1)(2\;3), \qquad \sigma_b = (1\;2)(4\;5).
+\]
+We adopt right-to-left function composition $(\sigma_a \sigma_b)(x) = \sigma_a(\sigma_b(x))$.
+\end{definition}
+
+\begin{proposition}[Subcube Orbit and Global Order]
+\label{prop:gassmann-c4}
+The composite operator $P = \sigma_a \sigma_b \in S_7$ decomposes into disjoint cycles as
+\[
+P = (0\;1\;3\;2)(4\;5)(6),
+\]
+satisfying $\mathrm{ord}(P) = \mathrm{lcm}(4, 2, 1) = 4$. Restricted to the invariant $2$-cube vertex subset $V(Q_2) = \{0, 1, 2, 3\}$, $P$ acts transitively as a $(2,2)$-balanced Hamiltonian $4$-cycle.
+\end{proposition}
+
+\begin{proof}
+Evaluating $P(x) = \sigma_a(\sigma_b(x))$ sequentially across $V(Q_2)$:
+\begin{align*}
+0 &\stackrel{\sigma_b}{\longmapsto} 0 \stackrel{\sigma_a}{\longmapsto} 1 \quad (\Delta = 0 \oplus 1 = 01_2, \text{ bit } 0), \\
+1 &\stackrel{\sigma_b}{\longmapsto} 2 \stackrel{\sigma_a}{\longmapsto} 3 \quad (\Delta = 1 \oplus 3 = 10_2, \text{ bit } 1), \\
+3 &\stackrel{\sigma_b}{\longmapsto} 3 \stackrel{\sigma_a}{\longmapsto} 2 \quad (\Delta = 3 \oplus 2 = 01_2, \text{ bit } 0), \\
+2 &\stackrel{\sigma_b}{\longmapsto} 1 \stackrel{\sigma_a}{\longmapsto} 0 \quad (\Delta = 2 \oplus 0 = 10_2, \text{ bit } 1).
+\end{align*}
+On the complement $\{4, 5, 6\}$, $\sigma_a$ acts as the identity while $\sigma_b$ transposes $4 \leftrightarrow 5$ and fixes $6$. Thus $P^4 = \mathrm{id}_{\Omega}$, and the transition coordinate sequence on $V(Q_2)$ alternates $(0, 1, 0, 1)$, flipping each coordinate axis exactly twice.
+\end{proof}
+
+\subsection{Why Involution Generation Outperforms Reflection for Higher-Dimensional Splicing}
+Notice what $\sigma_a$ and $\sigma_b$ actually represent geometrically on the square $Q_2$:
+\begin{itemize}
+    \item $\sigma_a = (0\;1)(2\;3)$ is the \textbf{full Bit-0 hypercube matching} $x \mapsto x \oplus 1$.
+    \item $\sigma_b|_{Q_2} = (1\;2)$ swaps anti-podal corners across the diagonal, redirecting two parallel Bit-0 edges into two Bit-1 transitions.
+\end{itemize}
+When scaling to $Q_4 = Q_2 \times Q_2$ ($16$ vertices), standard binary reflection uses only \emph{two} inter-subcube bridges, leaving transition counts heavily skewed at $(8, 4, 2, 2)$. By instead coupling four copies of our involution-generated $4$-cycle $(0\;1\;3\;2)$ across a $Q_2 \times Q_2$ product grid and performing \textbf{multi-edge involution splices}, we redistribute excess Bit-0 transitions into Bits $2$ and $3$ to achieve an exact $(4, 4, 4, 4)$ Totally Balanced Hamiltonian cycle on $Q_4$. Sections~\ref{sec:torus} and~\ref{sec:splice} make this precise in two ways.
+
+\section{\texorpdfstring{Torus Lifting to a Totally Balanced $(4,4,4,4)$ Cycle on $Q_4$}{Torus Lifting to a Totally Balanced (4,4,4,4) Cycle on Q4}}
+\label{sec:torus}
+
+Let $g : \mathbb{Z}_4 \to \{0,1,2,3\}$ denote the bijection induced by the
+involution orbit $P = \sigma_a \sigma_b$ from Proposition~\ref{prop:gassmann-c4}:
+\[
+g(i) = P^i(0), \qquad \bigl(g(0), g(1), g(2), g(3)\bigr) = (0, 1, 3, 2).
+\]
+Adjacent residues in $\mathbb{Z}_4$ differ in a single bit under $g$:
+$g(0)\oplus g(1) = g(2)\oplus g(3) = 1$ (Bit~0) and
+$g(1)\oplus g(2) = g(3)\oplus g(0) = 2$ (Bit~1).
+
+\begin{definition}[Product Torus Embedding]
+Define the bijection $\Phi : \mathbb{Z}_4 \times \mathbb{Z}_4 \to V(Q_4) = \{0,\dots,15\}$ by
+\[
+\Phi(r, c) = 4\,g(r) + g(c).
+\]
+\end{definition}
+
+Under $\Phi$, every nearest-neighbor edge of the $4\times 4$ discrete torus
+$\mathbb{Z}_4 \times \mathbb{Z}_4$ maps to a hypercube edge of $Q_4$ whose bit
+index depends solely on the parity and orientation of the torus step:
+\begin{itemize}
+  \item Horizontal edges $\{0,1\}$ and $\{2,3\}$ flip Bit~$0$ ($\Delta = 1$);
+  \item Horizontal edges $\{1,2\}$ and $\{3,0\}$ flip Bit~$1$ ($\Delta = 2$);
+  \item Vertical edges $\{0,1\}$ and $\{2,3\}$ flip Bit~$2$ ($\Delta = 4$);
+  \item Vertical edges $\{1,2\}$ and $\{3,0\}$ flip Bit~$3$ ($\Delta = 8$).
+\end{itemize}
+
+\begin{theorem}[Totally Balanced Hamiltonian Cycle on $Q_4$]
+\label{thm:torus}
+Consider the cyclic sequence of $16$ torus coordinates
+\begin{align*}
+\mathcal{T} = \bigl(
+&(0,0),\,(0,1),\,(1,1),\,(2,1),\,(2,2),\,(1,2),\,(0,2),\,(0,3), \\
+&(3,3),\,(3,2),\,(3,1),\,(3,0),\,(2,0),\,(2,3),\,(1,3),\,(1,0)
+\bigr).
+\end{align*}
+Its image $\Phi(\mathcal{T})$ is the $16$-vertex cycle
+\[
+(0, 1, 5, 13, 15, 7, 3, 2, 10, 11, 9, 8, 12, 14, 6, 4)
+\]
+in $Q_4$, which is Hamiltonian and totally balanced with transition spectrum $(4,4,4,4)$.
+\end{theorem}
+
+\begin{proof}
+Each of the $16$ pairs $(r,c) \in \mathbb{Z}_4 \times \mathbb{Z}_4$ appears
+exactly once in $\mathcal{T}$, so $\Phi(\mathcal{T})$ visits every vertex of
+$Q_4$ once. Computing bitwise XORs across consecutive entries (including the
+closing step $4 \oplus 0 = 4$) yields the transition sequence
+\[
+\Delta = (1, 4, 8, 2, 8, 4, 1, 8, 1, 2, 1, 4, 2, 8, 2, 4).
+\]
+Every entry lies in $\{1, 2, 4, 8\}$, confirming that every step is a unit-Hamming
+edge of $Q_4$, and each of $1, 2, 4, 8$ occurs with multiplicity exactly $4$.
+\end{proof}
+
+\section{\texorpdfstring{Multi-Spliced Construction of a $(4,4,4,4)$ Totally Balanced Cycle on $Q_4$}{Multi-Spliced Construction of a (4,4,4,4) Totally Balanced Cycle on Q4}}
+\label{sec:splice}
+
+Place a copy of $C_4=(0\to1\to3\to2\to0)$ on each of the four $Q_2$-layers $\{4k,4k+1,4k+2,4k+3\}$, $k\in\{0,1,2,3\}$. This $2$-factor of $Q_4$ is the union of two fixed-point-free involutions (perfect matchings) of $V(Q_4)=\{0,\dots,15\}$:
+\[
+M_1^{(0)}(x)=x\oplus 1 \quad(\text{all } 8 \text{ Bit-}0 \text{ edges}),\qquad
+M_2^{(0)}(x)=x\oplus 2 \quad(\text{all } 8 \text{ Bit-}1 \text{ edges}).
+\]
+Let $E=\{0,3,5,6,9,10,12,15\}$ be the eight even-weight vertices of $Q_4$. Each matching maps $E$ to the odd vertices and back, so for perfect matchings $M_1,M_2$ the \emph{return map} $P|_E=(M_2\circ M_1)|_E$ is a permutation of $E$, and $M_1\cup M_2$ is a single Hamiltonian $16$-cycle if and only if $P|_E$ is a single $8$-cycle on $E$.
+
+\begin{definition}[Elementary Involution Face-Splice]
+Let $\tau=(u\;v)$ be a transposition of two even vertices $u,v\in E$. The \emph{elementary face-splice} of a matching $M_i$ by $\tau$ is the conjugate $M_i'=\tau M_i\tau$. It removes the two edges $\{u,M_i(u)\}$, $\{v,M_i(v)\}$ and inserts $\{u,M_i(v)\}$, $\{v,M_i(u)\}$; it is a splice of $Q_4$ when the inserted pairs are again edges of $Q_4$ (for example, when the four vertices span a $4$-cycle face).
+\end{definition}
+
+\begin{lemma}[Transposition Action on $P|_E$]
+\label{lem:splice-sign}
+Let $\tau=(u\;v)$ with $u\neq v\in E$. Then
+\begin{enumerate}[label=(\roman*)]
+\item splicing $M_1$ by $\tau$ replaces $P|_E$ by $P|_E\circ\tau$ (right multiplication);
+\item splicing $M_2$ by $\tau$ replaces $P|_E$ by $\tau\circ P|_E$ (left multiplication).
+\end{enumerate}
+In both cases $\operatorname{sgn}(P'|_E)=-\operatorname{sgn}(P|_E)$. Consequently, after any sequence of $k$ face-splices, $\operatorname{sgn}(P^{(k)}|_E)=(-1)^k\operatorname{sgn}(P^{(0)}|_E)$.
+\end{lemma}
+
+\begin{proof}
+\begin{enumerate}[label=(\roman*)]
+\item For $x\in E$, $\tau(x)\in E$ and $M_1(\tau(x))$ is odd, so $\tau$ fixes it. Hence $(M_2\circ\tau M_1\tau)(x)=M_2(M_1(\tau(x)))=(P|_E\circ\tau)(x)$.
+\item For $x\in E$, $M_1(x)$ is odd, so $\tau(M_1(x))=M_1(x)$, and $(\tau M_2 \tau \circ M_1)(x) = \tau(M_2(M_1(x))) = (\tau \circ P|_E)(x)$.
+\end{enumerate}
+In both cases, each elementary face-splice multiplies $P|_E \in \mathrm{Sym}(E)$ on the left or right by a single transposition $\tau$, flipping its permutation sign. Induction on $k$ gives the last claim.
+\end{proof}
+
+\begin{theorem}[Bipartition Parity Obstruction]
+\label{thm:parity}
+Starting from four parallel copies of $C_4$, no sequence of an even number of elementary face-splices, and in particular no sequence of four, produces a Hamiltonian cycle of $Q_4$.
+\end{theorem}
+
+\begin{proof}
+In the base state, $P^{(0)}|_E(x) = x \oplus 3 = (0\;3)(5\;6)(9\;10)(12\;15)$ is a product of four disjoint transpositions, so $\operatorname{sgn}(P^{(0)}|_E) = (-1)^4 = +1$. By Lemma~\ref{lem:splice-sign}, after $k$ face-splices $\operatorname{sgn}(P^{(k)}|_E) = (-1)^k$. However, any $8$-cycle in $\mathrm{Sym}(E)$ has sign $(-1)^{8-1} = -1$. For even $k$, and in particular $k=4$, $(-1)^k=+1\neq-1$, so $P^{(k)}|_E$ is not an $8$-cycle and $M_1\cup M_2$ is not a Hamiltonian cycle.
+\end{proof}
+
+\begin{theorem}[Minimality of 5 Face-Splices]
+\label{thm:five-minimal}
+Any sequence of elementary face-splices transforming four parallel copies of $C_4$ into a $(4,4,4,4)$ totally balanced Hamiltonian cycle of $Q_4$ uses at least $5$ splices, and $5$ splices suffice (Theorem~\ref{thm:five-explicit}).
+\end{theorem}
+
+\begin{proof}
+The base $2$-factor uses only Bits $0$ and $1$. A $(4,4,4,4)$ cycle contains four Bit-$2$ edges and four Bit-$3$ edges, and each face-splice inserts exactly two edges, so at least $8/2=4$ splices are needed. By Theorem~\ref{thm:parity}, exactly four splices cannot produce a Hamiltonian cycle. Hence at least five are required, and Theorem~\ref{thm:five-explicit} shows that five suffice.
+\end{proof}
+
+\subsection{\texorpdfstring{Explicit Minimal 5-Splice $(4,4,4,4)$ Construction}{Explicit Minimal 5-Splice (4,4,4,4) Construction}}
+
+\begin{theorem}[Minimal 5-Splice Totally Balanced $Q_4$ Cycle]
+\label{thm:five-explicit}
+Define five even-vertex transpositions $\tau_1 = (0\;5)$, $\tau_2 = (9\;12)$, $\tau_3 = (6\;15)$, $\tau_4 = (0\;10)$, and $\tau_5 = (12\;15)$, and set:
+\[
+M_1 = (\tau_3 \tau_2 \tau_1) \, M_1^{(0)} \, (\tau_1 \tau_2 \tau_3), \qquad
+M_2 = (\tau_5 \tau_4) \, M_2^{(0)} \, (\tau_4 \tau_5).
+\]
+Then $M_1$ and $M_2$ are perfect matchings of $Q_4$, the return map is the $8$-cycle
+\[
+P|_E=(0\;6\;15\;5\;3\;10\;9\;12),
+\]
+and $M_1 \cup M_2$ forms a single $(4,4,4,4)$ Totally Balanced Hamiltonian cycle on $Q_4$.
+\end{theorem}
+
+\begin{proof}
+Each conjugation acts on disjoint edge pairs within its respective matching, as recorded in Table~\ref{tab:splices}:
+\begin{itemize}
+    \item \textbf{In $M_1$:} $\tau_1 = (0\;5)$ trades $\{0,1\},\{4,5\}$ (Bit $0$) for $\{0,4\},\{1,5\}$ (Bit $2$); $\tau_2 = (9\;12)$ trades $\{8,9\},\{12,13\}$ (Bit $0$) for $\{8,12\},\{9,13\}$ (Bit $2$); and $\tau_3 = (6\;15)$ trades $\{6,7\},\{14,15\}$ (Bit $0$) for $\{6,14\},\{7,15\}$ (Bit $3$). This shifts the spectrum from $(8,8,0,0)$ to $(2,8,4,2)$.
+    \item \textbf{In $M_2$:} $\tau_4 = (0\;10)$ trades $\{0,2\},\{8,10\}$ (Bit $1$) for $\{0,8\},\{2,10\}$ (Bit $3$), reaching $(2,6,4,4)$. Finally, $\tau_5 = (12\;15)$ flips the subcube $\{12,13,14,15\}$ from $\{12,14\},\{13,15\}$ (Bit $1$) to $\{12,13\},\{14,15\}$ (Bit $0$), restoring the exact balanced spectrum $(4,4,4,4)$ while flipping $\operatorname{sgn}(P|_E)$ to $-1$.
+\end{itemize}
+Tracing $(M_1, M_2)$ alternately from $0$ yields the $16$-cycle:
+\[
+0 \xrightarrow{4} 4 \xrightarrow{2} 6 \xrightarrow{8} 14 \xrightarrow{1} 15 \xrightarrow{8} 7 \xrightarrow{2} 5 \xrightarrow{4} 1 \xrightarrow{2} 3 \xrightarrow{1} 2 \xrightarrow{8} 10 \xrightarrow{1} 11 \xrightarrow{2} 9 \xrightarrow{4} 13 \xrightarrow{1} 12 \xrightarrow{4} 8 \xrightarrow{8} 0,
+\]
+where each arrow label $\Delta = u \oplus v \in \{1, 2, 4, 8\}$ appears exactly four times. Reading off every second vertex gives $P|_E=(0\;6\;15\;5\;3\;10\;9\;12)$, an $8$-cycle of sign $(-1)^7=-1=(-1)^5\operatorname{sgn}(P^{(0)}|_E)$, in agreement with Lemma~\ref{lem:splice-sign}.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}clllcc@{}}
+\toprule
+Step & Splice & Edges removed & Edges inserted & Spectrum $(b_0,b_1,b_2,b_3)$ & $\operatorname{sgn}(P|_E)$\\
+\midrule
+0 & base & --- & --- & $(8,8,0,0)$ & $+1$\\
+1 & $\tau_1=(0\;5)$ on $M_1$ & $\{0,1\},\{4,5\}$ & $\{0,4\},\{1,5\}$ & $(6,8,2,0)$ & $-1$\\
+2 & $\tau_2=(9\;12)$ on $M_1$ & $\{8,9\},\{12,13\}$ & $\{8,12\},\{9,13\}$ & $(4,8,4,0)$ & $+1$\\
+3 & $\tau_3=(6\;15)$ on $M_1$ & $\{6,7\},\{14,15\}$ & $\{6,14\},\{7,15\}$ & $(2,8,4,2)$ & $-1$\\
+4 & $\tau_4=(0\;10)$ on $M_2$ & $\{0,2\},\{8,10\}$ & $\{0,8\},\{2,10\}$ & $(2,6,4,4)$ & $+1$\\
+5 & $\tau_5=(12\;15)$ on $M_2$ & $\{12,14\},\{13,15\}$ & $\{12,13\},\{14,15\}$ & $(4,4,4,4)$ & $-1$\\
+\bottomrule
+\end{tabular}
+\caption{The five elementary face-splices, the bit spectrum of $M_1\cup M_2$ after each step, and the sign of the return map $P|_E$.}
+\label{tab:splices}
+\end{table}
+
+\section{Machine Verification}
+All results above are formalized in the public repository
+\href{https://github.com/BenFrohman/hypercube-gassmann-lean}{\lean{BenFrohman/hypercube-gassmann-lean}}, built with the pinned Lean toolchain \lean{leanprover/lean4:v4.22.0} and Mathlib (\lean{v4.22.0}, revision \lean{79e94a093aff4a60fb1b1f92d9681e407124c2ca}). The script \lean{VerifyAxioms.lean} enumerates every theorem of the library and checks that each depends only on \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}; the development contains no \lean{sorry}, \lean{admit}, \lean{native_decide} or custom axiom.
+
+\paragraph{File \lean{HypercubeGassmann.lean} (namespace \lean{HypercubeGassmann}).}
+\begin{itemize}[nosep]
+\item Proposition~\ref{prop:gassmann-c4}: \lean{bcds_H1_orbit_steps}, \lean{bcds_H1_complement_steps}, \lean{bcds_H1_corner_order}, \lean{bcds_H1_product_pow_four_eq_one}, \lean{bcds_H1_Q2_balanced}.
+\item The orbit table $g=(0,1,3,2)$: \lean{orbit4_eq_g4}.
+\item Theorem~\ref{thm:torus}: \lean{torusPath_nodup}, \lean{q4Cycle_eq}, \lean{q4Cycle_length}, \lean{q4Cycle_nodup}, \lean{q4Cycle_covers_Q4}, \lean{q4Transitions_eq}, \lean{q4Cycle_all_valid_edges}, \lean{q4Cycle_totally_balanced}.
+\end{itemize}
+
+\paragraph{File \lean{HypercubeGassmann/Stage2BalancedQ4.lean} (namespace \lean{HypercubeGassmann.Stage2}).}
+\begin{itemize}[nosep]
+\item Lemma~\ref{lem:splice-sign} (sign part, for arbitrary finite types): \lean{sign_applySplices}.
+\item Theorem~\ref{thm:parity}: \lean{sign_P_base_even}, \lean{no_four_splice_hamiltonian}, \lean{no_even_splice_hamiltonian}.
+\item Theorem~\ref{thm:five-explicit}: \lean{M1_M2_valid_matchings}, \lean{balancedCycleQ4_explicit}, \lean{balancedCycleQ4_closes}, \lean{balancedTransitions_eq}, \lean{balancedCycleQ4_is_hamiltonian}, \lean{balancedCycleQ4_totally_balanced}.
+\item Bridge between the $16$-vertex matchings and the $8$-vertex splice permutation, and the $8$-cycle $P|_E$: \lean{induced_even_walk_eq}, \lean{induced_even_cycle}.
+\end{itemize}
+
+\begin{remark}
+In Lean, the parity obstruction is proved for the permutation model of Lemma~\ref{lem:splice-sign} (face-splices as left/right multiplication of $P|_E$ by transpositions of $\mathrm{Fin}(8)$), and \lean{induced_even_walk_eq} certifies that the five explicit splices of $M_1^{(0)},M_2^{(0)}$ realize exactly this model. The edge-counting lower bound of four splices in the proof of Theorem~\ref{thm:five-minimal}, and the case analysis (i)--(ii) of Lemma~\ref{lem:splice-sign} for general matchings, are proved on paper above.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{RobinsonCohn1981}
+J.~P.~Robinson and M.~Cohn, Counting sequences, \emph{IEEE Transactions on Computers} \textbf{C-30} (1981), no.~1, 17--23.
+\bibitem{WagnerWest1991}
+D.~G.~Wagner and J.~West, Construction of uniform Gray codes, \emph{Congressus Numerantium} \textbf{80} (1991), 217--223.
+\bibitem{BhatSavage1996}
+G.~S.~Bhat and C.~D.~Savage, Balanced Gray codes, \emph{Electronic Journal of Combinatorics} \textbf{3} (1996), no.~1, Research Paper R25.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,59 @@
+cff-version: 1.2.0
+message: "If you use this software or manuscript, please cite it as below."
+title: "Dihedral Involution Generation and Multi-Spliced Balanced Traversals on Hypercubes (Lean 4 formalization)"
+type: software
+authors:
+  - family-names: Frohman
+    given-names: Benjamin Stanley
+    email: frohmanbenjamin@gmail.com
+    orcid: "https://orcid.org/0009-0006-7068-3718"
+    affiliation: "Independent Researcher, Texas, United States"
+repository-code: "https://github.com/BenFrohman/hypercube-gassmann-lean"
+license: Apache-2.0
+date-released: "2026-12-12"
+version: "1.0.0"
+keywords:
+  - Lean 4
+  - Mathlib
+  - hypercube
+  - balanced Gray code
+  - Hamiltonian cycle
+  - involution
+  - permutation sign
+abstract: >-
+  Lean 4 (toolchain leanprover/lean4:v4.22.0, Mathlib v4.22.0) formalization of the
+  involution-product generation of the 2-cube cycle (0 1 3 2) from
+  sigma_a = (0 1)(2 3), sigma_b = (1 2)(4 5) in S_7, a product-torus lift to a
+  (4,4,4,4) totally balanced Hamiltonian cycle on Q_4, the bipartition parity
+  obstruction showing that an even number (in particular four) of involution-conjugation
+  face-splices of four parallel copies of C_4 cannot give a Hamiltonian cycle, and an
+  explicit five-splice (4,4,4,4) totally balanced Hamiltonian cycle on Q_4. Zero sorry;
+  standard axioms only (propext, Classical.choice, Quot.sound).
+references:
+  - type: article
+    title: "Counting sequences"
+    authors:
+      - family-names: Robinson
+        given-names: John P.
+      - family-names: Cohn
+        given-names: Martin
+    journal: "IEEE Transactions on Computers"
+    year: 1981
+  - type: article
+    title: "Construction of uniform Gray codes"
+    authors:
+      - family-names: Wagner
+        given-names: David G.
+      - family-names: West
+        given-names: Julian
+    journal: "Congressus Numerantium"
+    year: 1991
+  - type: article
+    title: "Balanced Gray codes"
+    authors:
+      - family-names: Bhat
+        given-names: Girish S.
+      - family-names: Savage
+        given-names: Carla D.
+    journal: "Electronic Journal of Combinatorics"
+    year: 1996

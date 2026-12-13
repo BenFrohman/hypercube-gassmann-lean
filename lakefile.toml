@@ -1,0 +1,11 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Released under Apache 2.0 (see LICENSE).
+name = "HypercubeGassmann"
+defaultTargets = ["HypercubeGassmann"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.22.0"
+
+[[lean_lib]]
+name = "HypercubeGassmann"

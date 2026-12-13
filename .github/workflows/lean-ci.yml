@@ -1,0 +1,57 @@
+name: Lean CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib cache
+        run: lake exe cache get
+
+      - name: lake build
+        run: |
+          set -o pipefail
+          lake build 2>&1 | tee build.log
+
+      - name: Scan for sorry / admit / native_decide / axiom
+        run: |
+          set -e
+          files=$(git ls-files '*.lean')
+          if grep -nwE 'sorry|admit|native_decide' $files; then
+            echo "Forbidden tactic found"; exit 1
+          fi
+          if grep -nE '^[[:space:]]*(private[[:space:]]+|noncomputable[[:space:]]+)*axiom[[:space:]]' $files; then
+            echo "Custom axiom found"; exit 1
+          fi
+          if grep -niE 'declaration uses .sorry.' build.log; then
+            echo "sorry warning in build"; exit 1
+          fi
+          echo "No sorry / admit / native_decide / custom axiom."
+
+      - name: Verify axioms
+        run: |
+          set -o pipefail
+          lake env lean VerifyAxioms.lean 2>&1 | tee axioms.log
+          grep -q '^\[SUMMARY\]' axioms.log
+          if grep -q '^\[FAIL\]' axioms.log; then exit 1; fi
+
+      - name: Upload build and axiom logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-build-and-axioms
+          path: |
+            build.log
+            axioms.log

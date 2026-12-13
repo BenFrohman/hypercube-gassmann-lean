@@ -1,0 +1,30 @@
+name: Paper PDF
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended
+
+      - name: Compile paper
+        working-directory: paper
+        run: |
+          pdflatex -interaction=nonstopmode -halt-on-error hypercube-gassmann.tex
+          pdflatex -interaction=nonstopmode -halt-on-error hypercube-gassmann.tex
+
+      - name: Upload paper-pdf
+        uses: actions/upload-artifact@v4
+        with:
+          name: paper-pdf
+          path: paper/hypercube-gassmann.pdf
