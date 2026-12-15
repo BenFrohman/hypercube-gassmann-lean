@@ -11,8 +11,18 @@ authors:
 repository-code: "https://github.com/BenFrohman/hypercube-gassmann-lean"
 license: Apache-2.0
 doi: "10.5281/zenodo.25140593"
-date-released: "2026-12-12"
+date-released: "2026-12-15"
 version: "1.0.0"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25140593"
+    description: "Version DOI of v1.0.0 (Zenodo record 25140593)"
+  - type: doi
+    value: "10.5281/zenodo.25140592"
+    description: "Concept DOI (all versions)"
+  - type: url
+    value: "https://zenodo.org/records/25140593"
+    description: "Zenodo record"
 keywords:
   - Lean 4
   - Mathlib
