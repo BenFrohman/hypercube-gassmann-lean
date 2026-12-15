@@ -20,7 +20,8 @@ Each entry pairs a statement of the paper `paper/hypercube-gassmann.tex` (sha256
   claim from the formal theorems (the reverse direction uses the proved formal claim);
 * `paper_claim_*_holds`: the paper claim, obtained as `intended_correspondence_*.mp`.
 
-Status of every entry: ready for the author's review; not yet approved.
+Approval of every entry is recorded in `truth-gate.lock.json` (field `approval`), under the standing rule of
+2026-12-15; `scripts/verify-lock.sh --require-approval` fails if it is not recorded.
 -/
 
 namespace HypercubeGassmann.Semantics
@@ -42,6 +43,14 @@ P = (0 1 3 2)(4 5)(6), satisfying ord(P) = lcm(4, 2, 1) = 4. Restricted to the i
 2-cube vertex subset V(Q_2) = {0, 1, 2, 3}, P acts transitively as a (2,2)-balanced
 Hamiltonian 4-cycle." (paper/hypercube-gassmann.tex, §2, sha256 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090) -/
 
+/-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
+@paper: paper/hypercube-gassmann.tex
+@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@section: Proposition 2.2 (prop:gassmann-c4)
+@quote: "P = (0\;1\;3\;2)(4\;5)(6),"
+@quote: "satisfying $\mathrm{ord}(P) = \mathrm{lcm}(4, 2, 1) = 4$"
+@quote: "$P$ acts transitively as a $(2,2)$-balanced Hamiltonian $4$-cycle"
+-/
 def paper_claim_prop_2_2 : Prop :=
   (sa * sb) 0 = 1 ∧ (sa * sb) 1 = 3 ∧ (sa * sb) 3 = 2 ∧ (sa * sb) 2 = 0 ∧
   (sa * sb) 4 = 5 ∧ (sa * sb) 5 = 4 ∧ (sa * sb) 6 = 6 ∧
@@ -73,6 +82,12 @@ theorem paper_claim_prop_2_2_holds : paper_claim_prop_2_2 :=
 Quote: "σa² = σb² = 1, σa P σa = P⁻¹, and ⟨σa, σb⟩ = {1, P, P², P³, σa, σa P, σa P², σa P³}
 has exactly 8 elements; hence ⟨σa, σb⟩ is dihedral of order 8." -/
 
+/-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
+@paper: paper/hypercube-gassmann.tex
+@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@section: Proposition 2.3 (prop:dihedral)
+@quote: "$\sigma_a^2=\sigma_b^2=1$, $\sigma_a P\sigma_a=P^{-1}$, and $\langle\sigma_a,\sigma_b\rangle=\{1,P,P^2,P^3,\sigma_a,\sigma_aP,\sigma_aP^2,\sigma_aP^3\}$ has exactly $8$ elements; hence $\langle\sigma_a,\sigma_b\rangle$ is dihedral of order $8$."
+-/
 def paper_claim_prop_dihedral : Prop :=
   sa * sa = 1 ∧ sb * sb = 1 ∧ sa * (sa * sb) * sa = (sa * sb)⁻¹ ∧
   Nat.card (Subgroup.closure ({sa, sb} : Set (Perm (Fin 7)))) = 8 ∧
@@ -112,6 +127,14 @@ Quote: "σa = (0 1)(2 3) is the full Bit-0 hypercube matching x ↦ x ⊕ 1 on V
 "the standard binary-reflected Gray code k ↦ k ⊕ ⌊k/2⌋ is Hamiltonian but has the
 skewed transition spectrum (8, 4, 2, 2)." -/
 
+/-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
+@paper: paper/hypercube-gassmann.tex
+@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@section: Section 2.1 (sigma actions on Q_2, reflected Gray spectrum)
+@quote: "$\sigma_a = (0\;1)(2\;3)$ is the \textbf{full Bit-0 hypercube matching} $x \mapsto x \oplus 1$ on $V(Q_2)$."
+@quote: "$\sigma_b|_{Q_2} = (1\;2)$ swaps the antipodal corners $1=01_2$ and $2=10_2$"
+@quote: "the standard binary-reflected Gray code $k\mapsto k\oplus\lfloor k/2\rfloor$ is Hamiltonian but has the skewed transition spectrum $(8, 4, 2, 2)$"
+-/
 def paper_claim_sec_2_1 : Prop :=
   (∀ x : Fin 7, x.val < 4 → (sa x).val = x.val ^^^ 1) ∧
   (sb 0 = 0 ∧ sb 1 = 2 ∧ sb 2 = 1 ∧ sb 3 = 3) ∧
@@ -154,6 +177,17 @@ Quote: "Its image Φ(𝒯) is the 16-vertex cycle (0, 1, 5, 13, 15, 7, 3, 2, 10,
 6, 4) in Q_4, which is Hamiltonian and totally balanced with transition spectrum (4,4,4,4)."
 with Φ(r, c) = 4 g(r) + g(c), g = (0, 1, 3, 2), and 𝒯 the listed 16 torus coordinates. -/
 
+/-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
+@paper: paper/hypercube-gassmann.tex
+@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@section: Theorem 3.2 (thm:torus)
+@quote: "\Phi(r, c) = 4\,g(r) + g(c)."
+@quote: "\bigl(g(0), g(1), g(2), g(3)\bigr) = (0, 1, 3, 2)."
+@quote: "&(0,0),\,(0,1),\,(1,1),\,(2,1),\,(2,2),\,(1,2),\,(0,2),\,(0,3), \\"
+@quote: "&(3,3),\,(3,2),\,(3,1),\,(3,0),\,(2,0),\,(2,3),\,(1,3),\,(1,0)"
+@quote: "(0, 1, 5, 13, 15, 7, 3, 2, 10, 11, 9, 8, 12, 14, 6, 4)"
+@quote: "in $Q_4$, which is Hamiltonian and totally balanced with transition spectrum $(4,4,4,4)$."
+-/
 def paper_claim_thm_torus : Prop :=
   let g : List Nat := [0, 1, 3, 2]
   let T : List (Nat × Nat) := [(0, 0), (0, 1), (1, 1), (2, 1), (2, 2), (1, 2), (0, 2), (0, 3),
@@ -194,6 +228,15 @@ Quote: "Let τ = (u v) with u ≠ v ∈ E. Then τ M_i τ is again a bipartite p
 (i) splicing M_1 by τ replaces P|_E by P|_E ∘ τ (right multiplication); (ii) splicing M_2 by τ
 replaces P|_E by τ ∘ P|_E (left multiplication). In both cases sgn(P'|_E) = −sgn(P|_E)." -/
 
+/-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
+@paper: paper/hypercube-gassmann.tex
+@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@section: Lemma 4.2 (lem:splice-sign)
+@quote: "Let $\tau=(u\;v)$ with $u\neq v\in E$. Then $\tau M_i\tau$ is again a bipartite perfect matching, and"
+@quote: "\item splicing $M_1$ by $\tau$ replaces $P|_E$ by $P|_E\circ\tau$ (right multiplication);"
+@quote: "\item splicing $M_2$ by $\tau$ replaces $P|_E$ by $\tau\circ P|_E$ (left multiplication)."
+@quote: "In both cases $\operatorname{sgn}(P'|_E)=-\operatorname{sgn}(P|_E)$."
+-/
 def paper_claim_lem_splice_sign : Prop :=
   ∀ (α : Type) [Fintype α] [DecidableEq α] (E : α → Prop) [DecidablePred E]
     (p : MPair E) (u v : {x // E x}), u ≠ v →
@@ -236,6 +279,12 @@ Quote: "Let M_1, M_2 be bipartite perfect matchings with |E| ≥ 2. Then M_1 ∪
 Hamiltonian cycle if and only if P|_E is a single cycle whose support is all of E. In that case
 sgn(P|_E) = −(−1)^{|E|}; on Q_n, n ≥ 2, this is −1." -/
 
+/-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
+@paper: paper/hypercube-gassmann.tex
+@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@section: Theorem 4.3 (thm:ham-iff)
+@quote: "Let $M_1,M_2$ be bipartite perfect matchings with $|E|\ge 2$. Then $M_1\cup M_2$ is a single Hamiltonian cycle if and only if $P|_E$ is a single cycle whose support is all of $E$. In that case $\operatorname{sgn}(P|_E)=-(-1)^{|E|}$; on $Q_n$, $n\ge 2$, this is $-1$."
+-/
 def paper_claim_thm_ham_iff : Prop :=
   (∀ (α : Type) [Fintype α] [DecidableEq α] (E : α → Prop) [DecidablePred E] (p : MPair E),
     2 ≤ Fintype.card {x // E x} →
@@ -280,6 +329,12 @@ Quote: "For n ≥ 3, any sequence of elementary splices transforming (M_1^(0), M
 Hamiltonian cycle of Q_n has odd length. In particular, on Q_4 no sequence of four splices
 produces a Hamiltonian cycle." -/
 
+/-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
+@paper: paper/hypercube-gassmann.tex
+@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@section: Theorem 4.4 (thm:parity)
+@quote: "For $n\ge 3$, any sequence of elementary splices transforming $(M_1^{(0)},M_2^{(0)})$ into a Hamiltonian cycle of $Q_n$ has odd length. In particular, on $Q_4$ no sequence of four splices produces a Hamiltonian cycle."
+-/
 def paper_claim_thm_parity : Prop :=
   (∀ n (hn : 3 ≤ n) (L : List (SpliceSide × {x // evenW n x} × {x // evenW n x})),
     (∀ s ∈ L, s.2.1 ≠ s.2.2) →
@@ -316,6 +371,14 @@ parallel copies of C_4 into a (4,4,4,4) totally balanced Hamiltonian cycle of Q_
 0 → 4 → 6 → 14 → 15 → 7 → 5 → 1 → 3 → 2 → 10 → 11 → 9 → 13 → 12 → 8 → 0";
 "P|_E = (0 6 15 5 3 10 9 12)". -/
 
+/-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
+@paper: paper/hypercube-gassmann.tex
+@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@section: Theorems 4.5 and 4.6 (thm:five-minimal, thm:five-explicit)
+@quote: "Any sequence of elementary splices (in particular face-splices) transforming four parallel copies of $C_4$ into a $(4,4,4,4)$ totally balanced Hamiltonian cycle of $Q_4$ uses at least $5$ splices, and $5$ splices suffice"
+@quote: "0 \xrightarrow{4} 4 \xrightarrow{2} 6 \xrightarrow{8} 14 \xrightarrow{1} 15 \xrightarrow{8} 7 \xrightarrow{2} 5 \xrightarrow{4} 1 \xrightarrow{2} 3 \xrightarrow{1} 2 \xrightarrow{8} 10 \xrightarrow{1} 11 \xrightarrow{2} 9 \xrightarrow{4} 13 \xrightarrow{1} 12 \xrightarrow{4} 8 \xrightarrow{8} 0,"
+@quote: "P|_E=(0\;6\;15\;5\;3\;10\;9\;12),"
+-/
 def paper_claim_thm_five : Prop :=
   (∀ L : List (SpliceSide × {x // evenW (2 ^ 2) x} × {x // evenW (2 ^ 2) x}),
     (∀ s ∈ L, s.2.1 ≠ s.2.2) →
@@ -370,6 +433,17 @@ theorem paper_claim_thm_five_holds : paper_claim_thm_five :=
 Quote: the spectra (8,8,0,0), (6,8,2,0), (4,8,4,0), (2,8,4,2), (2,6,4,4), (4,4,4,4) and signs
 +1, −1, +1, −1, +1, −1 after steps 0–5. -/
 
+/-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
+@paper: paper/hypercube-gassmann.tex
+@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@section: Table 1 (tab:splices)
+@quote: "$(8,8,0,0)$ & $+1$"
+@quote: "$(6,8,2,0)$ & $-1$"
+@quote: "$(4,8,4,0)$ & $+1$"
+@quote: "$(2,8,4,2)$ & $-1$"
+@quote: "$(2,6,4,4)$ & $+1$"
+@quote: "$(4,4,4,4)$ & $-1$"
+-/
 def paper_claim_tab_splices : Prop :=
   (List.range 6).map (fun k => [dirCount (2 ^ 2) (pair4 k) 1, dirCount (2 ^ 2) (pair4 k) 2,
       dirCount (2 ^ 2) (pair4 k) 4, dirCount (2 ^ 2) (pair4 k) 8]) =
@@ -406,6 +480,16 @@ Quote: "k_spec(2^m) = (2^m − 2) 2^{2^m − m − 1} is strictly even for every
 no sequence of k_spec(2^m) splices can produce a totally balanced Hamiltonian cycle on
 Q_{2^m}, and every sequence that does has length at least k_spec(2^m) + 1." -/
 
+/-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
+@paper: paper/hypercube-gassmann.tex
+@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@section: Theorem 5.1 (thm:general-parity), part 2
+@quote: "k_{\mathrm{spec}}(2^m) = \frac{n - 2}{2}\cdot\frac{2^n}{n}"
+@quote: "= (2^m - 2)\,2^{2^m - m - 1},"
+@quote: "is strictly \textbf{even} for every $m \ge 2$. Consequently, no sequence of"
+@quote: "$k_{\mathrm{spec}}(2^m)$ splices can produce a totally balanced Hamiltonian"
+@quote: "cycle on $Q_{2^m}$, and every sequence that does has length at least $k_{\mathrm{spec}}(2^m) + 1$."
+-/
 def paper_claim_thm_general : Prop :=
   ∀ m (hm : 2 ≤ m),
     (2 ^ m - 2) * 2 ^ (2 ^ m - m - 1) % 2 = 0 ∧
@@ -450,6 +534,15 @@ theorem paper_claim_thm_general_holds : paper_claim_thm_general :=
 Quote: "n divides 2^n if and only if n = 2^m"; Table 2: |E_n| = 8, 128, 32768; 2^n/n = 4, 32,
 4096; k_spec = 4, 96, 28672; lower bounds 5, 97, 28673. -/
 
+/-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
+@paper: paper/hypercube-gassmann.tex
+@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@section: Section 5 opening and Table 2 (tab:general)
+@quote: "$n$ divides $2^n$ if and only if $n = 2^m$"
+@quote: "$2$ & $4$ & $8$ & $4$ & $4$ & even & $5$"
+@quote: "$3$ & $8$ & $128$ & $32$ & $96$ & even & $97$"
+@quote: "$4$ & $16$ & $32{,}768$ & $4{,}096$ & $28{,}672$ & even & $28{,}673$"
+-/
 def paper_claim_tab_general : Prop :=
   (∀ n : ℕ, n ∣ 2 ^ n ↔ ∃ m, n = 2 ^ m) ∧
   (Fintype.card {x // evenW 4 x} = 8 ∧ Fintype.card {x // evenW 8 x} = 128 ∧
