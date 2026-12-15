@@ -47,8 +47,9 @@ lock = {
         "rule": "Standing rule of 2026-12-15 (4:44 PM CT): no paper waits on a separate own-words approval; a "
                 "paper_claim is recorded as approved once the paper is verified to match the repo's proven Lean "
                 "statements.",
-        "verifiedAgainst": "cc47c48d (Lean CI run 49057608208, 133/133 theorems PASS, lean4checker replay; "
-                           "Paper PDF run 49057608201); the paper file is unchanged by the approval commit",
+        "verifiedAgainst": "f19f1396 (Truth Gate run 49668699705, Lean CI run 49668699846, Paper PDF run "
+                           "49668699902) and the full-strength lock PR on top of it; the paper file is unchanged "
+                           "(sha256 below)",
         "note": "The kernel certifies only that the Lean development inhabits the locked, independently "
                 "transcribed statements.",
     },

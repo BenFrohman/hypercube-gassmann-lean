@@ -3,12 +3,12 @@
   "repo": "BenFrohman/hypercube-gassmann-lean",
   "toolchain": "leanprover/lean4:v4.22.0",
   "semantics": "HypercubeGassmann/Semantics.lean",
-  "generatedAtCommit": "cc47c4866d69f93e1d5d41e932163a974704f063",
+  "generatedAtCommit": "f19f1396e76fc33cb6b43d64bf01b07f1b18fde1",
   "approval": {
     "status": "APPROVED UNDER STANDING RULE OF 2026-12-15",
     "approver": "Benjamin Stanley Frohman (ORCID 0009-0006-7068-3718)",
     "rule": "Standing rule of 2026-12-15 (4:44 PM CT): no paper waits on a separate own-words approval; a paper_claim is recorded as approved once the paper is verified to match the repo's proven Lean statements.",
-    "verifiedAgainst": "cc47c48d (Lean CI run 49057608208, 133/133 theorems PASS, lean4checker replay; Paper PDF run 49057608201); the paper file is unchanged by the approval commit",
+    "verifiedAgainst": "f19f1396 (Truth Gate run 49668699705, Lean CI run 49668699846, Paper PDF run 49668699902) and the full-strength lock PR on top of it; the paper file is unchanged (sha256 below)",
     "note": "The kernel certifies only that the Lean development inhabits the locked, independently transcribed statements."
   },
   "standard_axioms": [
@@ -51,19 +51,20 @@
       "approval": "APPROVED UNDER STANDING RULE OF 2026-12-15",
       "leanTheorems": [
         "bcds_H1_dihedral_order_eight",
-        "closure_eq_dihedralSubgroup"
+        "closure_eq_dihedralSubgroup",
+        "dihedralElems_nodup"
       ],
       "publicTheorem": "HypercubeGassmann.Semantics.paper_claim_prop_dihedral_holds",
       "paperLabels": [
         "prop:dihedral"
       ],
-      "status": "Proved outright (relations, Nat.card of the generated subgroup is 8, equal to the explicit 8-element dihedralSubgroup). The paper_claim states the eight listed words lie in the subgroup and that the subgroup has exactly 8 elements.",
+      "status": "Proved outright (relations, Nat.card of the generated subgroup is 8). The paper_claim also states that the eight listed words 1, P, P^2, P^3, sigma_a, sigma_a P, sigma_a P^2, sigma_a P^3 are pairwise distinct and that the generated subgroup, as a set, equals exactly this list.",
       "quotes": [
         "$\\sigma_a^2=\\sigma_b^2=1$, $\\sigma_a P\\sigma_a=P^{-1}$, and $\\langle\\sigma_a,\\sigma_b\\rangle=\\{1,P,P^2,P^3,\\sigma_a,\\sigma_aP,\\sigma_aP^2,\\sigma_aP^3\\}$ has exactly $8$ elements; hence $\\langle\\sigma_a,\\sigma_b\\rangle$ is dihedral of order $8$."
       ],
-      "paperClaimSha256": "0914a2ab3d7009ae6380ea88eab4018808541392e5b084527fb45f328bad6d16",
-      "formalClaimSha256": "0e3182c54670b8d1e9aee39ae36f6591a0f8015bb4ac15bfd4cb202195f42290",
-      "correspondenceSha256": "9378d1a096239ab87838575d955c117c213c8cca59bd11db8595d7d77700d6a0",
+      "paperClaimSha256": "307592bead17bfddc480ee049f8680e6d41e9273d50a9d37b5534e4656dc4e5b",
+      "formalClaimSha256": "d050a8fae28dc09a179121a95beae753c968f668a6288144c094bcfca3accb3a",
+      "correspondenceSha256": "743416bb66fc279b468ffeb107e2cfe022941838321d98dc2afeac42aaac7d6d",
       "publicTheoremSha256": "6a1969dbeea37c42c07ea2c071d907f223d7e0a03e387869218354481decb1f8"
     },
     {
@@ -121,22 +122,24 @@
       "approval": "APPROVED UNDER STANDING RULE OF 2026-12-15",
       "leanTheorems": [
         "returnMap_splice_right",
-        "returnMap_splice_left"
+        "returnMap_splice_left",
+        "sign_returnMap_foldl"
       ],
       "publicTheorem": "HypercubeGassmann.Semantics.paper_claim_lem_splice_sign_holds",
       "paperLabels": [
         "lem:splice-sign"
       ],
-      "status": "Proved outright for every finite type with a bipartition. The paper_claim states matching preservation, the two return-map formulas and the sign flip; the final sentence (sign after k splices is (-1)^k times the base sign) is proved in Lean (sign_returnMap_foldl) and used by the parity entry, but is not restated in this entry.",
+      "status": "Proved outright for every finite type with a bipartition. The paper_claim states matching preservation, the two return-map formulas, the sign flip, and the final sentence: after any sequence of k splices the sign is (-1)^k times the base sign.",
       "quotes": [
         "Let $\\tau=(u\\;v)$ with $u\\neq v\\in E$. Then $\\tau M_i\\tau$ is again a bipartite perfect matching, and",
         "\\item splicing $M_1$ by $\\tau$ replaces $P|_E$ by $P|_E\\circ\\tau$ (right multiplication);",
         "\\item splicing $M_2$ by $\\tau$ replaces $P|_E$ by $\\tau\\circ P|_E$ (left multiplication).",
-        "In both cases $\\operatorname{sgn}(P'|_E)=-\\operatorname{sgn}(P|_E)$."
+        "In both cases $\\operatorname{sgn}(P'|_E)=-\\operatorname{sgn}(P|_E)$.",
+        "Consequently, after any sequence of $k$ splices, $\\operatorname{sgn}(P^{(k)}|_E)=(-1)^k\\operatorname{sgn}(P^{(0)}|_E)$."
       ],
-      "paperClaimSha256": "4bb9810da733826395a0d793c876a3c4c4c9119d8ab1b7dae6a536a8e48009c3",
-      "formalClaimSha256": "91819cfb4e1ea6532ac3309238af68404ea69df999befc0bf7981f98f86a4dab",
-      "correspondenceSha256": "0299fa7c9b6a3fa4d89f088791f8ae8c79cf378c7817caa5622633fbf3587ed2",
+      "paperClaimSha256": "99776dc9dfe9e3bb4cc445b2a16ea410197105974d8f44b78d9f8f6a867971e0",
+      "formalClaimSha256": "2599e2781e5b9c32b4872e6d67fa25639203c58b50dd8d71d44a4e8a800b6101",
+      "correspondenceSha256": "a18a2cf343f027be9582dc75a23ce6ee951e214ba9184f5a73b643f84c0522be",
       "publicTheoremSha256": "a59abf4efa21dc84a8047b9a1f2003ebd90d00f85bae69bae30d25408ccb4435"
     },
     {
@@ -186,22 +189,34 @@
       "leanTheorems": [
         "five_is_exact_minimum_Q4",
         "final4_eq_stage2",
-        "balancedCycleQ4_explicit"
+        "balancedCycleQ4_explicit",
+        "fiveSplicesPair_length",
+        "final4_M1_eq",
+        "final4_M2_eq",
+        "final4_hamiltonian",
+        "final4_totallyBalanced",
+        "final4_trace",
+        "final4_returnMap_cycle"
       ],
       "publicTheorem": "HypercubeGassmann.Semantics.paper_claim_thm_five_holds",
       "paperLabels": [
         "thm:five-minimal",
         "thm:five-explicit"
       ],
-      "status": "Proved outright. The paper_claim states: every Hamiltonian totally balanced outcome on Q_4 needs at least 5 splices, and some 5-splice sequence gives the Hamiltonian totally balanced pair whose alternating trace from 0 and return map P|_E are the paper's. The explicit transpositions tau_1..tau_5 are fixed by Lean's fiveSplicesPair (matches the paper) and enter the lock through pair4 in the Table 1 entry.",
+      "status": "Proved outright. The paper_claim states: every Hamiltonian totally balanced outcome on Q_4 needs at least 5 splices; some 5-splice sequence gives the paper's trace and return map; and, for the paper's five transpositions tau_1 = (0 5), tau_2 = (9 12), tau_3 = (6 15) spliced into M_1 and tau_4 = (0 10), tau_5 = (12 15) spliced into M_2, the closed forms M_1 = (tau_3 tau_2 tau_1) M_1^(0) (tau_1 tau_2 tau_3) and M_2 = (tau_5 tau_4) M_2^(0) (tau_4 tau_5), the Hamiltonian totally balanced union, the 16-cycle traced from 0 and the 8-cycle P|_E.",
       "quotes": [
         "Any sequence of elementary splices (in particular face-splices) transforming four parallel copies of $C_4$ into a $(4,4,4,4)$ totally balanced Hamiltonian cycle of $Q_4$ uses at least $5$ splices, and $5$ splices suffice",
         "0 \\xrightarrow{4} 4 \\xrightarrow{2} 6 \\xrightarrow{8} 14 \\xrightarrow{1} 15 \\xrightarrow{8} 7 \\xrightarrow{2} 5 \\xrightarrow{4} 1 \\xrightarrow{2} 3 \\xrightarrow{1} 2 \\xrightarrow{8} 10 \\xrightarrow{1} 11 \\xrightarrow{2} 9 \\xrightarrow{4} 13 \\xrightarrow{1} 12 \\xrightarrow{4} 8 \\xrightarrow{8} 0,",
-        "P|_E=(0\\;6\\;15\\;5\\;3\\;10\\;9\\;12),"
+        "P|_E=(0\\;6\\;15\\;5\\;3\\;10\\;9\\;12),",
+        "Define five even-vertex transpositions $\\tau_1 = (0\\;5)$, $\\tau_2 = (9\\;12)$, $\\tau_3 = (6\\;15)$, $\\tau_4 = (0\\;10)$, and $\\tau_5 = (12\\;15)$, and set:",
+        "M_1 = (\\tau_3 \\tau_2 \\tau_1) \\, M_1^{(0)} \\, (\\tau_1 \\tau_2 \\tau_3), \\qquad",
+        "M_2 = (\\tau_5 \\tau_4) \\, M_2^{(0)} \\, (\\tau_4 \\tau_5).",
+        "Then $M_1$ and $M_2$ are perfect matchings of $Q_4$, the return map is the $8$-cycle",
+        "and $M_1 \\cup M_2$ forms a single $(4,4,4,4)$ Totally Balanced Hamiltonian cycle on $Q_4$."
       ],
-      "paperClaimSha256": "77539471b1784b6709e68ed47170be0b4c073328873e36ad4dec7ebbe40f9192",
-      "formalClaimSha256": "6458b6a3ecb37ad8530371f8a64aa85755091274bcdd9ea075e030980494cd92",
-      "correspondenceSha256": "5fc652dc921326d71b65f54d8a033849e787ff3f0d2d7b581d0213d140a6593e",
+      "paperClaimSha256": "504fbc42de1d5db0f8809440ac3b4793b29a46d4c8e75f28eccdcab57e18ff71",
+      "formalClaimSha256": "3619599ca6d67fd727d4554d034e90760b8bcdd449d01e2f49bad4b94d676245",
+      "correspondenceSha256": "1dd01cb69ad9577de8963a41c5d5d86af7634d44857521730a745341cd7bab86",
       "publicTheoremSha256": "1e7f961fbb6a62c6455eeac75ab90e1fdf7486407d7416a5376ab88bc677fd28"
     },
     {
@@ -234,23 +249,26 @@
       "approval": "APPROVED UNDER STANDING RULE OF 2026-12-15",
       "leanTheorems": [
         "kSpec_even",
-        "splice_lower_bound_Qpow"
+        "splice_lower_bound_Qpow",
+        "hamiltonian_splice_count_odd"
       ],
       "publicTheorem": "HypercubeGassmann.Semantics.paper_claim_thm_general_holds",
       "paperLabels": [
         "thm:general-parity"
       ],
-      "status": "Proved outright for Theorem 5.1 part 2 (k_spec(2^m) is even and every totally balanced Hamiltonian splice sequence has length at least k_spec(2^m)+1). Part 1 (odd length) is Theorem 4.4 and is locked by thm_parity, which covers every n >= 3.",
+      "status": "Proved outright for all of Theorem 5.1: part 1 (every Hamiltonian outcome on Q_(2^m), m >= 2, has odd length) and part 2 (k_spec(2^m) is even and every totally balanced Hamiltonian splice sequence has length at least k_spec(2^m)+1). Part 1 is also locked, for every n >= 3, by thm_parity.",
       "quotes": [
         "k_{\\mathrm{spec}}(2^m) = \\frac{n - 2}{2}\\cdot\\frac{2^n}{n}",
         "= (2^m - 2)\\,2^{2^m - m - 1},",
         "is strictly \\textbf{even} for every $m \\ge 2$. Consequently, no sequence of",
         "$k_{\\mathrm{spec}}(2^m)$ splices can produce a totally balanced Hamiltonian",
-        "cycle on $Q_{2^m}$, and every sequence that does has length at least $k_{\\mathrm{spec}}(2^m) + 1$."
+        "cycle on $Q_{2^m}$, and every sequence that does has length at least $k_{\\mathrm{spec}}(2^m) + 1$.",
+        "Any sequence of elementary splices converting $(M_1^{(0)}, M_2^{(0)})$",
+        "into a Hamiltonian cycle on $Q_n$ has strictly \\textbf{odd} length $k$."
       ],
-      "paperClaimSha256": "dd9d876fcf2ff6558d4b736071093499ac53be123273468ea38d7912afdbfc3a",
-      "formalClaimSha256": "22b572b1fc7e928bb1780dd84c39ecab4a7cc8cfae6b626c4da31c0d7e7526c0",
-      "correspondenceSha256": "1a7edab7c7fa6cbc474fb099d6d9190ebf77886ebbaa3e7f02e2473ddb08ada7",
+      "paperClaimSha256": "c537acade5d1d4567ee45298280d55859548c857a7c05453aee8839b7d529a9a",
+      "formalClaimSha256": "9e92c0cf19dcba2f4de863ad44ee4d1ecfaf1e309eee66e68f20325f3fca0374",
+      "correspondenceSha256": "ce6066e8370532a48b777ac80cdf6d225a5816957f501ada762f166a496cc566",
       "publicTheoremSha256": "f84d849e8066626177c92d54ed6afecc95e67bf4afaa7fe102885d66cfac56ee"
     },
     {
@@ -260,22 +278,24 @@
         "dvd_two_pow_self_iff",
         "card_evenVertices",
         "general_table_values",
-        "kSpec_values"
+        "kSpec_values",
+        "kSpec_lower_bound_values"
       ],
       "publicTheorem": "HypercubeGassmann.Semantics.paper_claim_tab_general_holds",
       "paperLabels": [
         "tab:general"
       ],
-      "status": "Proved outright (n divides 2^n iff n is a power of 2; |E_n| = 8, 128, 32768; 2^n/n = 4, 32, 4096; k_spec = 4, 96, 28672). The lower bounds 5, 97, 28673 are k_spec + 1 from thm_general.",
+      "status": "Proved outright (n divides 2^n iff n is a power of 2; |E_n| = 8, 128, 32768; 2^n/n = 4, 32, 4096; k_spec = 4, 96, 28672; lower bounds k_spec + 1 = 5, 97, 28673).",
       "quotes": [
         "$n$ divides $2^n$ if and only if $n = 2^m$",
         "$2$ & $4$ & $8$ & $4$ & $4$ & even & $5$",
         "$3$ & $8$ & $128$ & $32$ & $96$ & even & $97$",
-        "$4$ & $16$ & $32{,}768$ & $4{,}096$ & $28{,}672$ & even & $28{,}673$"
+        "$4$ & $16$ & $32{,}768$ & $4{,}096$ & $28{,}672$ & even & $28{,}673$",
+        "realize the required odd parity. Thus $k \\ge k_{\\mathrm{spec}}(2^m) + 1$ ($5$ for $Q_4$,"
       ],
-      "paperClaimSha256": "a03dd0bdb24d3a714aca42697ef514d5da2169e5fc36013b0a741aeb1b837b0e",
-      "formalClaimSha256": "9e657a3a77a53f4ea6cf797cc85a2ba4985091d1ea32a2c3647b14fa631275b4",
-      "correspondenceSha256": "97935b7e0651c1890f32ee991c55e4a489c048665ac30adb7660f727a517f278",
+      "paperClaimSha256": "19446c1e5f3dd03dffe60e0bd5899affc580802137674debbd091dee1bfa08d0",
+      "formalClaimSha256": "b171c1200920dde81f2ad5482deeda9c7468aa1dec9dc7727700d1b97865f416",
+      "correspondenceSha256": "c62466c7330e82df11ed89e8bf419fbfc5a6a618eca9c61b4ff0e8a67d1dde84",
       "publicTheoremSha256": "4afa23d4dbe3bc00e78207cea66bc54955e74e67a1dda697f0920cea1334be56"
     }
   ]

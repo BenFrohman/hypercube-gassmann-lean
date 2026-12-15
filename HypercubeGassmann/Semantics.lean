@@ -94,27 +94,41 @@ def paper_claim_prop_dihedral : Prop :=
   (∀ g ∈ [1, sa * sb, (sa * sb) * (sa * sb), (sa * sb) * (sa * sb) * (sa * sb),
       sa, sa * (sa * sb), sa * ((sa * sb) * (sa * sb)),
       sa * ((sa * sb) * (sa * sb) * (sa * sb))],
-    g ∈ Subgroup.closure ({sa, sb} : Set (Perm (Fin 7))))
+    g ∈ Subgroup.closure ({sa, sb} : Set (Perm (Fin 7)))) ∧
+  -- the eight listed words are pairwise distinct, and the generated subgroup is exactly this set
+  List.Nodup [1, sa * sb, (sa * sb) * (sa * sb), (sa * sb) * (sa * sb) * (sa * sb),
+      sa, sa * (sa * sb), sa * ((sa * sb) * (sa * sb)),
+      sa * ((sa * sb) * (sa * sb) * (sa * sb))] ∧
+  ((Subgroup.closure ({sa, sb} : Set (Perm (Fin 7))) : Set (Perm (Fin 7))) =
+    {g | g ∈ [1, sa * sb, (sa * sb) * (sa * sb), (sa * sb) * (sa * sb) * (sa * sb),
+      sa, sa * (sa * sb), sa * ((sa * sb) * (sa * sb)),
+      sa * ((sa * sb) * (sa * sb) * (sa * sb))]})
 
 def formal_claim_prop_dihedral : Prop :=
   (bcds_H1.σa ^ 2 = 1 ∧ bcds_H1.σb ^ 2 = 1 ∧
     orderOf (bcds_H1.σa * bcds_H1.σb) = 4 ∧
     bcds_H1.σa * (bcds_H1.σa * bcds_H1.σb) * bcds_H1.σa = (bcds_H1.σa * bcds_H1.σb)⁻¹ ∧
     Nat.card (Subgroup.closure ({bcds_H1.σa, bcds_H1.σb} : Set (Perm (Fin 7)))) = 8) ∧
-  Subgroup.closure {bcds_H1.σa, bcds_H1.σb} = dihedralSubgroup
+  Subgroup.closure {bcds_H1.σa, bcds_H1.σb} = dihedralSubgroup ∧
+  dihedralElems.Nodup ∧ (∀ g, g ∈ dihedralSubgroup ↔ g ∈ dihedralElems)
 
 theorem formal_claim_prop_dihedral_holds : formal_claim_prop_dihedral :=
-  ⟨bcds_H1_dihedral_order_eight, closure_eq_dihedralSubgroup⟩
+  ⟨bcds_H1_dihedral_order_eight, closure_eq_dihedralSubgroup, dihedralElems_nodup,
+    fun _ => Iff.rfl⟩
 
 theorem intended_correspondence_prop_dihedral :
     formal_claim_prop_dihedral ↔ paper_claim_prop_dihedral := by
   constructor
-  · rintro ⟨⟨ha, hb, -, hrel, hcard⟩, hcl⟩
-    refine ⟨by rw [← pow_two]; exact ha, by rw [← pow_two]; exact hb, hrel, hcard, ?_⟩
-    intro g hg
+  · rintro ⟨⟨ha, hb, -, hrel, hcard⟩, hcl, hnd, hmem⟩
     have hcl' : Subgroup.closure ({sa, sb} : Set (Perm (Fin 7))) = dihedralSubgroup := hcl
-    rw [hcl']
-    exact hg
+    refine ⟨by rw [← pow_two]; exact ha, by rw [← pow_two]; exact hb, hrel, hcard, ?_, hnd, ?_⟩
+    · intro g hg
+      rw [hcl']
+      exact hg
+    · ext g
+      show g ∈ Subgroup.closure ({sa, sb} : Set (Perm (Fin 7))) ↔ g ∈ dihedralElems
+      rw [hcl']
+      exact hmem g
   · exact fun _ => formal_claim_prop_dihedral_holds
 
 theorem paper_claim_prop_dihedral_holds : paper_claim_prop_dihedral :=
@@ -236,9 +250,10 @@ replaces P|_E by τ ∘ P|_E (left multiplication). In both cases sgn(P'|_E) = �
 @quote: "\item splicing $M_1$ by $\tau$ replaces $P|_E$ by $P|_E\circ\tau$ (right multiplication);"
 @quote: "\item splicing $M_2$ by $\tau$ replaces $P|_E$ by $\tau\circ P|_E$ (left multiplication)."
 @quote: "In both cases $\operatorname{sgn}(P'|_E)=-\operatorname{sgn}(P|_E)$."
+@quote: "Consequently, after any sequence of $k$ splices, $\operatorname{sgn}(P^{(k)}|_E)=(-1)^k\operatorname{sgn}(P^{(0)}|_E)$."
 -/
 def paper_claim_lem_splice_sign : Prop :=
-  ∀ (α : Type) [Fintype α] [DecidableEq α] (E : α → Prop) [DecidablePred E]
+  (∀ (α : Type) [Fintype α] [DecidableEq α] (E : α → Prop) [DecidablePred E]
     (p : MPair E) (u v : {x // E x}), u ≠ v →
     IsBipMatching E (swap (u : α) (v : α) * p.M1 * swap (u : α) (v : α)) ∧
     IsBipMatching E (swap (u : α) (v : α) * p.M2 * swap (u : α) (v : α)) ∧
@@ -247,27 +262,42 @@ def paper_claim_lem_splice_sign : Prop :=
     (∀ x : {x // E x}, (returnMap (splice p (.left, u, v)) x : α) =
       swap (u : α) (v : α) (p.M2 (p.M1 x))) ∧
     Perm.sign (returnMap (splice p (.right, u, v))) = -Perm.sign (returnMap p) ∧
-    Perm.sign (returnMap (splice p (.left, u, v))) = -Perm.sign (returnMap p)
+    Perm.sign (returnMap (splice p (.left, u, v))) = -Perm.sign (returnMap p)) ∧
+  -- after any sequence of k splices, sgn(P^(k)|_E) = (-1)^k sgn(P^(0)|_E)
+  (∀ (α : Type) [Fintype α] [DecidableEq α] (E : α → Prop) [DecidablePred E]
+    (p : MPair E) (k : ℕ) (L : List (SpliceSide × {x // E x} × {x // E x})),
+    L.length = k → (∀ s ∈ L, s.2.1 ≠ s.2.2) →
+    Perm.sign (returnMap (L.foldl splice p)) = (-1) ^ k * Perm.sign (returnMap p))
 
 def formal_claim_lem_splice_sign : Prop :=
-  ∀ (α : Type) [Fintype α] [DecidableEq α] (E : α → Prop) [DecidablePred E]
+  (∀ (α : Type) [Fintype α] [DecidableEq α] (E : α → Prop) [DecidablePred E]
     (p : MPair E) (u v : {x // E x}),
     returnMap (splice p (.right, u, v)) = returnMap p * swap u v ∧
-    returnMap (splice p (.left, u, v)) = swap u v * returnMap p
+    returnMap (splice p (.left, u, v)) = swap u v * returnMap p) ∧
+  (∀ (α : Type) [Fintype α] [DecidableEq α] (E : α → Prop) [DecidablePred E]
+    (p : MPair E) (L : List (SpliceSide × {x // E x} × {x // E x})),
+    (∀ s ∈ L, s.2.1 ≠ s.2.2) →
+    Perm.sign (returnMap (L.foldl splice p)) = (-1 : ℤˣ) ^ L.length * Perm.sign (returnMap p))
 
 theorem formal_claim_lem_splice_sign_holds : formal_claim_lem_splice_sign :=
-  fun _ _ _ _ _ p u v => ⟨returnMap_splice_right p u v, returnMap_splice_left p u v⟩
+  ⟨fun _ _ _ _ _ p u v => ⟨returnMap_splice_right p u v, returnMap_splice_left p u v⟩,
+    fun _ _ _ _ _ p L hne => sign_returnMap_foldl p L hne⟩
 
 theorem intended_correspondence_lem_splice_sign :
     formal_claim_lem_splice_sign ↔ paper_claim_lem_splice_sign := by
   constructor
-  · intro h α _ _ E _ p u v huv
-    obtain ⟨hr, hl⟩ := h α E p u v
-    refine ⟨p.h1.conj u v, p.h2.conj u v, fun x => ?_, fun x => ?_, ?_, ?_⟩
-    · rw [hr]; rfl
-    · rw [hl, Perm.mul_apply, coe_swap_subtype]; rfl
-    · rw [hr, Perm.sign_mul, Perm.sign_swap huv, mul_neg_one]
-    · rw [hl, Perm.sign_mul, Perm.sign_swap huv, neg_one_mul]
+  · rintro ⟨h, hk⟩
+    refine ⟨?_, ?_⟩
+    · intro α _ _ E _ p u v huv
+      obtain ⟨hr, hl⟩ := h α E p u v
+      refine ⟨p.h1.conj u v, p.h2.conj u v, fun x => ?_, fun x => ?_, ?_, ?_⟩
+      · rw [hr]; rfl
+      · rw [hl, Perm.mul_apply, coe_swap_subtype]; rfl
+      · rw [hr, Perm.sign_mul, Perm.sign_swap huv, mul_neg_one]
+      · rw [hl, Perm.sign_mul, Perm.sign_swap huv, neg_one_mul]
+    · intro α _ _ E _ p k L hlen hne
+      subst hlen
+      exact hk α E p L hne
   · exact fun _ => formal_claim_lem_splice_sign_holds
 
 theorem paper_claim_lem_splice_sign_holds : paper_claim_lem_splice_sign :=
@@ -378,9 +408,14 @@ parallel copies of C_4 into a (4,4,4,4) totally balanced Hamiltonian cycle of Q_
 @quote: "Any sequence of elementary splices (in particular face-splices) transforming four parallel copies of $C_4$ into a $(4,4,4,4)$ totally balanced Hamiltonian cycle of $Q_4$ uses at least $5$ splices, and $5$ splices suffice"
 @quote: "0 \xrightarrow{4} 4 \xrightarrow{2} 6 \xrightarrow{8} 14 \xrightarrow{1} 15 \xrightarrow{8} 7 \xrightarrow{2} 5 \xrightarrow{4} 1 \xrightarrow{2} 3 \xrightarrow{1} 2 \xrightarrow{8} 10 \xrightarrow{1} 11 \xrightarrow{2} 9 \xrightarrow{4} 13 \xrightarrow{1} 12 \xrightarrow{4} 8 \xrightarrow{8} 0,"
 @quote: "P|_E=(0\;6\;15\;5\;3\;10\;9\;12),"
+@quote: "Define five even-vertex transpositions $\tau_1 = (0\;5)$, $\tau_2 = (9\;12)$, $\tau_3 = (6\;15)$, $\tau_4 = (0\;10)$, and $\tau_5 = (12\;15)$, and set:"
+@quote: "M_1 = (\tau_3 \tau_2 \tau_1) \, M_1^{(0)} \, (\tau_1 \tau_2 \tau_3), \qquad"
+@quote: "M_2 = (\tau_5 \tau_4) \, M_2^{(0)} \, (\tau_4 \tau_5)."
+@quote: "Then $M_1$ and $M_2$ are perfect matchings of $Q_4$, the return map is the $8$-cycle"
+@quote: "and $M_1 \cup M_2$ forms a single $(4,4,4,4)$ Totally Balanced Hamiltonian cycle on $Q_4$."
 -/
 def paper_claim_thm_five : Prop :=
-  (∀ L : List (SpliceSide × {x // evenW (2 ^ 2) x} × {x // evenW (2 ^ 2) x}),
+  ((∀ L : List (SpliceSide × {x // evenW (2 ^ 2) x} × {x // evenW (2 ^ 2) x}),
     (∀ s ∈ L, s.2.1 ≠ s.2.2) →
     IsHamiltonianPair (L.foldl splice (basePair (2 ^ 2) (by norm_num))) →
     TotallyBalanced (2 ^ 2) (L.foldl splice (basePair (2 ^ 2) (by norm_num))) →
@@ -394,10 +429,29 @@ def paper_claim_thm_five : Prop :=
     [0, 6, 15, 5, 3, 10, 9, 12].map (fun v : Fin 16 =>
       ((L.foldl splice (basePair (2 ^ 2) (by norm_num))).M2
         ((L.foldl splice (basePair (2 ^ 2) (by norm_num))).M1 v)).val) =
+      [6, 15, 5, 3, 10, 9, 12, 0])) ∧
+  -- Theorem 4.6 with the paper's five transpositions: τ₁ = (0 5), τ₂ = (9 12), τ₃ = (6 15) spliced
+  -- into M₁ and τ₄ = (0 10), τ₅ = (12 15) spliced into M₂
+  (let L : List (SpliceSide × {x // evenW (2 ^ 2) x} × {x // evenW (2 ^ 2) x}) :=
+      [(.right, ⟨(0 : Fin 16), by decide⟩, ⟨(5 : Fin 16), by decide⟩),
+       (.right, ⟨(9 : Fin 16), by decide⟩, ⟨(12 : Fin 16), by decide⟩),
+       (.right, ⟨(6 : Fin 16), by decide⟩, ⟨(15 : Fin 16), by decide⟩),
+       (.left, ⟨(0 : Fin 16), by decide⟩, ⟨(10 : Fin 16), by decide⟩),
+       (.left, ⟨(12 : Fin 16), by decide⟩, ⟨(15 : Fin 16), by decide⟩)]
+   let B := L.foldl splice (basePair (2 ^ 2) (by norm_num))
+   L.length = 5 ∧
+   B.M1 = swap (6 : Fin 16) 15 * swap 9 12 * swap 0 5 * (basePair (2 ^ 2) (by norm_num)).M1 *
+      (swap 0 5 * swap 9 12 * swap 6 15) ∧
+   B.M2 = swap (12 : Fin 16) 15 * swap 0 10 * (basePair (2 ^ 2) (by norm_num)).M2 *
+      (swap 0 10 * swap 12 15) ∧
+   IsHamiltonianPair B ∧ TotallyBalanced (2 ^ 2) B ∧
+   (List.range 17).map (fun k => (altWalk B 0 k).val) =
+      [0, 4, 6, 14, 15, 7, 5, 1, 3, 2, 10, 11, 9, 13, 12, 8, 0] ∧
+   [0, 6, 15, 5, 3, 10, 9, 12].map (fun v : Fin 16 => (B.M2 (B.M1 v)).val) =
       [6, 15, 5, 3, 10, 9, 12, 0])
 
 def formal_claim_thm_five : Prop :=
-  ((∀ L : List (SpliceSide × {x // evenW (2 ^ 2) x} × {x // evenW (2 ^ 2) x}),
+  (((∀ L : List (SpliceSide × {x // evenW (2 ^ 2) x} × {x // evenW (2 ^ 2) x}),
       (∀ s ∈ L, s.2.1 ≠ s.2.2) →
       IsHamiltonianPair (L.foldl splice (basePair (2 ^ 2) (by norm_num))) →
       TotallyBalanced (2 ^ 2) (L.foldl splice (basePair (2 ^ 2) (by norm_num))) →
@@ -409,20 +463,33 @@ def formal_claim_thm_five : Prop :=
   ((∀ x : Fin (2 ^ 2 ^ 2), final4.M1 x = HypercubeGassmann.Stage2.M1_final x) ∧
     (∀ x : Fin (2 ^ 2 ^ 2), final4.M2 x = HypercubeGassmann.Stage2.M2_final x)) ∧
   HypercubeGassmann.Stage2.balancedCycleQ4 =
-    [0, 4, 6, 14, 15, 7, 5, 1, 3, 2, 10, 11, 9, 13, 12, 8]
+    [0, 4, 6, 14, 15, 7, 5, 1, 3, 2, 10, 11, 9, 13, 12, 8]) ∧
+  (fiveSplicesPair.length = 5 ∧
+   final4.M1 = swap (6 : Fin 16) 15 * swap 9 12 * swap 0 5 * (basePair (2 ^ 2) (by norm_num)).M1 *
+      (swap 0 5 * swap 9 12 * swap 6 15) ∧
+   final4.M2 = swap (12 : Fin 16) 15 * swap 0 10 * (basePair (2 ^ 2) (by norm_num)).M2 *
+      (swap 0 10 * swap 12 15) ∧
+   IsHamiltonianPair final4 ∧ TotallyBalanced (2 ^ 2) final4 ∧
+   (List.range 17).map (fun k => (altWalk final4 0 k).val) =
+      [0, 4, 6, 14, 15, 7, 5, 1, 3, 2, 10, 11, 9, 13, 12, 8, 0] ∧
+   [0, 6, 15, 5, 3, 10, 9, 12].map (fun v : Fin 16 => (final4.M2 (final4.M1 v)).val) =
+      [6, 15, 5, 3, 10, 9, 12, 0])
 
 theorem formal_claim_thm_five_holds : formal_claim_thm_five :=
-  ⟨five_is_exact_minimum_Q4, final4_eq_stage2, HypercubeGassmann.Stage2.balancedCycleQ4_explicit⟩
+  ⟨⟨five_is_exact_minimum_Q4, final4_eq_stage2, HypercubeGassmann.Stage2.balancedCycleQ4_explicit⟩,
+    fiveSplicesPair_length, final4_M1_eq, final4_M2_eq, final4_hamiltonian,
+    final4_totallyBalanced, final4_trace, final4_returnMap_cycle⟩
 
 theorem intended_correspondence_thm_five : formal_claim_thm_five ↔ paper_claim_thm_five := by
   constructor
-  · rintro ⟨⟨hmin, -⟩, -, -⟩
-    refine ⟨hmin, fiveSplicesPair, rfl, by decide, final4_hamiltonian, final4_totallyBalanced,
-      ?_, ?_⟩
+  · rintro ⟨⟨⟨hmin, -⟩, -, -⟩, hlen, hM1, hM2, hH, hB, htr, hPE⟩
+    refine ⟨⟨hmin, fiveSplicesPair, rfl, by decide, final4_hamiltonian, final4_totallyBalanced,
+      ?_, ?_⟩, ?_⟩
     · show (List.range 17).map (fun k => (altWalk final4 0 k).val) = _
       decide +kernel
     · show [0, 6, 15, 5, 3, 10, 9, 12].map (fun v : Fin 16 => (final4.M2 (final4.M1 v)).val) = _
       decide +kernel
+    · exact ⟨hlen, hM1, hM2, hH, hB, htr, hPE⟩
   · exact fun _ => formal_claim_thm_five_holds
 
 theorem paper_claim_thm_five_holds : paper_claim_thm_five :=
@@ -489,9 +556,11 @@ Q_{2^m}, and every sequence that does has length at least k_spec(2^m) + 1." -/
 @quote: "is strictly \textbf{even} for every $m \ge 2$. Consequently, no sequence of"
 @quote: "$k_{\mathrm{spec}}(2^m)$ splices can produce a totally balanced Hamiltonian"
 @quote: "cycle on $Q_{2^m}$, and every sequence that does has length at least $k_{\mathrm{spec}}(2^m) + 1$."
+@quote: "Any sequence of elementary splices converting $(M_1^{(0)}, M_2^{(0)})$"
+@quote: "into a Hamiltonian cycle on $Q_n$ has strictly \textbf{odd} length $k$."
 -/
 def paper_claim_thm_general : Prop :=
-  ∀ m (hm : 2 ≤ m),
+  (∀ m (hm : 2 ≤ m),
     (2 ^ m - 2) * 2 ^ (2 ^ m - m - 1) % 2 = 0 ∧
     ∀ (L : List (SpliceSide × {x // evenW (2 ^ m) x} × {x // evenW (2 ^ m) x})),
       (∀ s ∈ L, s.2.1 ≠ s.2.2) →
@@ -501,10 +570,17 @@ def paper_claim_thm_general : Prop :=
       TotallyBalanced (2 ^ m) (L.foldl splice (basePair (2 ^ m) (by
         calc 2 ≤ 2 ^ 2 := by norm_num
           _ ≤ 2 ^ m := Nat.pow_le_pow_right (by norm_num) hm))) →
-      (2 ^ m - 2) * 2 ^ (2 ^ m - m - 1) + 1 ≤ L.length
+      (2 ^ m - 2) * 2 ^ (2 ^ m - m - 1) + 1 ≤ L.length) ∧
+  -- part 1 of Theorem 5.1 (Theorem 4.4 for n = 2^m): every Hamiltonian outcome has odd length
+  (∀ m (hm : 2 ≤ m) (L : List (SpliceSide × {x // evenW (2 ^ m) x} × {x // evenW (2 ^ m) x})),
+    (∀ s ∈ L, s.2.1 ≠ s.2.2) →
+    IsHamiltonianPair (L.foldl splice (basePair (2 ^ m) (by
+        calc 2 ≤ 2 ^ 2 := by norm_num
+          _ ≤ 2 ^ m := Nat.pow_le_pow_right (by norm_num) hm))) →
+    L.length % 2 = 1)
 
 def formal_claim_thm_general : Prop :=
-  (∀ m, 2 ≤ m → Even (kSpec m)) ∧
+  ((∀ m, 2 ≤ m → Even (kSpec m)) ∧
   ∀ m (hm : 2 ≤ m)
     (L : List (SpliceSide × {x // evenW (2 ^ m) x} × {x // evenW (2 ^ m) x})),
     (∀ s ∈ L, s.2.1 ≠ s.2.2) →
@@ -514,16 +590,28 @@ def formal_claim_thm_general : Prop :=
     TotallyBalanced (2 ^ m) (L.foldl splice (basePair (2 ^ m) (by
       calc 2 ≤ 2 ^ 2 := by norm_num
         _ ≤ 2 ^ m := Nat.pow_le_pow_right (by norm_num) hm))) →
-    kSpec m + 1 ≤ L.length
+    kSpec m + 1 ≤ L.length) ∧
+  (∀ m (hm : 2 ≤ m)
+    (L : List (SpliceSide × {x // evenW (2 ^ m) x} × {x // evenW (2 ^ m) x})),
+    (∀ s ∈ L, s.2.1 ≠ s.2.2) →
+    IsHamiltonianPair (L.foldl splice (basePair (2 ^ m) (by
+      calc 2 ≤ 2 ^ 2 := by norm_num
+        _ ≤ 2 ^ m := Nat.pow_le_pow_right (by norm_num) hm))) →
+    Odd L.length)
 
 theorem formal_claim_thm_general_holds : formal_claim_thm_general :=
-  ⟨kSpec_even, fun m hm L hne hH hB => splice_lower_bound_Qpow m hm L hne hH hB⟩
+  ⟨⟨kSpec_even, fun m hm L hne hH hB => splice_lower_bound_Qpow m hm L hne hH hB⟩,
+    fun m hm L hne hH => hamiltonian_splice_count_odd (2 ^ m)
+      (by
+        calc 3 ≤ 2 ^ 2 := by norm_num
+          _ ≤ 2 ^ m := Nat.pow_le_pow_right (by norm_num) hm) L hne hH⟩
 
 theorem intended_correspondence_thm_general :
     formal_claim_thm_general ↔ paper_claim_thm_general := by
   constructor
-  · rintro ⟨hev, hlb⟩ m hm
-    exact ⟨Nat.even_iff.mp (hev m hm), fun L hne hH hB => hlb m hm L hne hH hB⟩
+  · rintro ⟨⟨hev, hlb⟩, hodd⟩
+    refine ⟨fun m hm => ⟨Nat.even_iff.mp (hev m hm), fun L hne hH hB => hlb m hm L hne hH hB⟩,
+      fun m hm L hne hH => Nat.odd_iff.mp (hodd m hm L hne hH)⟩
   · exact fun _ => formal_claim_thm_general_holds
 
 theorem paper_claim_thm_general_holds : paper_claim_thm_general :=
@@ -542,6 +630,7 @@ Quote: "n divides 2^n if and only if n = 2^m"; Table 2: |E_n| = 8, 128, 32768; 2
 @quote: "$2$ & $4$ & $8$ & $4$ & $4$ & even & $5$"
 @quote: "$3$ & $8$ & $128$ & $32$ & $96$ & even & $97$"
 @quote: "$4$ & $16$ & $32{,}768$ & $4{,}096$ & $28{,}672$ & even & $28{,}673$"
+@quote: "realize the required odd parity. Thus $k \ge k_{\mathrm{spec}}(2^m) + 1$ ($5$ for $Q_4$,"
 -/
 def paper_claim_tab_general : Prop :=
   (∀ n : ℕ, n ∣ 2 ^ n ↔ ∃ m, n = 2 ^ m) ∧
@@ -549,26 +638,32 @@ def paper_claim_tab_general : Prop :=
     Fintype.card {x // evenW 16 x} = 32768) ∧
   (2 ^ 4 / 4 = 4 ∧ 2 ^ 8 / 8 = 32 ∧ 2 ^ 16 / 16 = 4096) ∧
   ((2 ^ 2 - 2) * 2 ^ (2 ^ 2 - 2 - 1) = 4 ∧ (2 ^ 3 - 2) * 2 ^ (2 ^ 3 - 3 - 1) = 96 ∧
-    (2 ^ 4 - 2) * 2 ^ (2 ^ 4 - 4 - 1) = 28672)
+    (2 ^ 4 - 2) * 2 ^ (2 ^ 4 - 4 - 1) = 28672) ∧
+  -- lower bounds k_spec + 1 of the last column: 5, 97, 28673
+  ((2 ^ 2 - 2) * 2 ^ (2 ^ 2 - 2 - 1) + 1 = 5 ∧ (2 ^ 3 - 2) * 2 ^ (2 ^ 3 - 3 - 1) + 1 = 97 ∧
+    (2 ^ 4 - 2) * 2 ^ (2 ^ 4 - 4 - 1) + 1 = 28673)
 
 def formal_claim_tab_general : Prop :=
   (∀ n : ℕ, n ∣ 2 ^ n ↔ ∃ m, n = 2 ^ m) ∧
   (∀ n ≥ 1, Fintype.card {x // evenW n x} = 2 ^ (n - 1)) ∧
   (2 ^ (4 - 1) = 8 ∧ 2 ^ (8 - 1) = 128 ∧ 2 ^ (16 - 1) = 32768 ∧
     2 ^ 4 / 4 = 4 ∧ 2 ^ 8 / 8 = 32 ∧ 2 ^ 16 / 16 = 4096) ∧
-  (kSpec 2 = 4 ∧ kSpec 3 = 96 ∧ kSpec 4 = 28672)
+  (kSpec 2 = 4 ∧ kSpec 3 = 96 ∧ kSpec 4 = 28672) ∧
+  (kSpec 2 + 1 = 5 ∧ kSpec 3 + 1 = 97 ∧ kSpec 4 + 1 = 28673)
 
 theorem formal_claim_tab_general_holds : formal_claim_tab_general :=
-  ⟨dvd_two_pow_self_iff, fun n hn => card_evenVertices n hn, general_table_values, kSpec_values⟩
+  ⟨dvd_two_pow_self_iff, fun n hn => card_evenVertices n hn, general_table_values, kSpec_values,
+    kSpec_lower_bound_values⟩
 
 theorem intended_correspondence_tab_general :
     formal_claim_tab_general ↔ paper_claim_tab_general := by
   constructor
-  · rintro ⟨hd, hc, ⟨h8, h128, h32768, d4, d32, d4096⟩, hk⟩
-    refine ⟨hd, ⟨?_, ?_, ?_⟩, ⟨d4, d32, d4096⟩, hk⟩
+  · rintro ⟨hd, hc, ⟨h8, h128, h32768, d4, d32, d4096⟩, hk, -⟩
+    refine ⟨hd, ⟨?_, ?_, ?_⟩, ⟨d4, d32, d4096⟩, hk, ?_⟩
     · rw [hc 4 (by norm_num)]; exact h8
     · rw [hc 8 (by norm_num)]; exact h128
     · rw [hc 16 (by norm_num)]; exact h32768
+    · exact ⟨by norm_num, by norm_num, by norm_num⟩
   · exact fun _ => formal_claim_tab_general_holds
 
 theorem paper_claim_tab_general_holds : paper_claim_tab_general :=

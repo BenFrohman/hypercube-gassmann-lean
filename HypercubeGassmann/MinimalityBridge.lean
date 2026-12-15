@@ -662,6 +662,38 @@ theorem final4_totallyBalanced : TotallyBalanced (2 ^ 2) final4 := by
   · unfold IsQnEdgeMatching; decide +kernel
   · decide +kernel
 
+/-- The five splices have the length of the paper's list τ₁, …, τ₅. -/
+theorem fiveSplicesPair_length : fiveSplicesPair.length = 5 := rfl
+
+/-- Theorem 4.6, closed form of M₁ = (τ₃ τ₂ τ₁) M₁⁽⁰⁾ (τ₁ τ₂ τ₃) with τ₁ = (0 5), τ₂ = (9 12),
+    τ₃ = (6 15). -/
+theorem final4_M1_eq :
+    final4.M1 = swap (6 : Fin 16) 15 * swap 9 12 * swap 0 5 *
+      (basePair (2 ^ 2) (by norm_num)).M1 * (swap 0 5 * swap 9 12 * swap 6 15) := by
+  ext x
+  revert x
+  decide +kernel
+
+/-- Theorem 4.6, closed form of M₂ = (τ₅ τ₄) M₂⁽⁰⁾ (τ₄ τ₅) with τ₄ = (0 10), τ₅ = (12 15). -/
+theorem final4_M2_eq :
+    final4.M2 = swap (12 : Fin 16) 15 * swap 0 10 *
+      (basePair (2 ^ 2) (by norm_num)).M2 * (swap 0 10 * swap 12 15) := by
+  ext x
+  revert x
+  decide +kernel
+
+/-- Theorem 4.6: tracing (M₁, M₂) alternately from 0 gives the paper's 16-cycle. -/
+theorem final4_trace :
+    (List.range 17).map (fun k => (altWalk final4 0 k).val) =
+      [0, 4, 6, 14, 15, 7, 5, 1, 3, 2, 10, 11, 9, 13, 12, 8, 0] := by
+  decide +kernel
+
+/-- Theorem 4.6: the return map P|_E reads (0 6 15 5 3 10 9 12). -/
+theorem final4_returnMap_cycle :
+    [0, 6, 15, 5, 3, 10, 9, 12].map (fun v : Fin 16 => (final4.M2 (final4.M1 v)).val) =
+      [6, 15, 5, 3, 10, 9, 12, 0] := by
+  decide +kernel
+
 /-- The pair after the first k of the five splices. -/
 def pair4 (k : ℕ) : MPair (evenW (2 ^ 2)) :=
   (fiveSplicesPair.take k).foldl splice (basePair (2 ^ 2) (by norm_num))
