@@ -10,7 +10,7 @@ import HypercubeGassmann.MinimalityBridge
 # Semantics: per-theorem Truth Gate lock entries
 
 Each entry pairs a statement of the paper `paper/hypercube-gassmann.tex` (sha256
-`527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090`) with
+`cb69238995ec88ee9d4432877ced2edd44e1866c5577ce18f29e646741b456b9`) with
 
 * `paper_claim_*`: an independent Lean transcription of the quoted English statement,
   written from the paper text (literal lists, explicit permutations), never defined as
@@ -41,11 +41,11 @@ def sb : Perm (Fin 7) := swap 1 2 * swap 4 5
 Quote: "The composite operator P = σa σb ∈ S_7 decomposes into disjoint cycles as
 P = (0 1 3 2)(4 5)(6), satisfying ord(P) = lcm(4, 2, 1) = 4. Restricted to the invariant
 2-cube vertex subset V(Q_2) = {0, 1, 2, 3}, P acts transitively as a (2,2)-balanced
-Hamiltonian 4-cycle." (paper/hypercube-gassmann.tex, §2, sha256 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090) -/
+Hamiltonian 4-cycle." (paper/hypercube-gassmann.tex, §2, sha256 cb69238995ec88ee9d4432877ced2edd44e1866c5577ce18f29e646741b456b9) -/
 
 /-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
 @paper: paper/hypercube-gassmann.tex
-@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@sha256: cb69238995ec88ee9d4432877ced2edd44e1866c5577ce18f29e646741b456b9
 @section: Proposition 2.2 (prop:gassmann-c4)
 @quote: "P = (0\;1\;3\;2)(4\;5)(6),"
 @quote: "satisfying $\mathrm{ord}(P) = \mathrm{lcm}(4, 2, 1) = 4$"
@@ -84,7 +84,7 @@ has exactly 8 elements; hence ⟨σa, σb⟩ is dihedral of order 8." -/
 
 /-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
 @paper: paper/hypercube-gassmann.tex
-@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@sha256: cb69238995ec88ee9d4432877ced2edd44e1866c5577ce18f29e646741b456b9
 @section: Proposition 2.3 (prop:dihedral)
 @quote: "$\sigma_a^2=\sigma_b^2=1$, $\sigma_a P\sigma_a=P^{-1}$, and $\langle\sigma_a,\sigma_b\rangle=\{1,P,P^2,P^3,\sigma_a,\sigma_aP,\sigma_aP^2,\sigma_aP^3\}$ has exactly $8$ elements; hence $\langle\sigma_a,\sigma_b\rangle$ is dihedral of order $8$."
 -/
@@ -143,7 +143,7 @@ skewed transition spectrum (8, 4, 2, 2)." -/
 
 /-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
 @paper: paper/hypercube-gassmann.tex
-@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@sha256: cb69238995ec88ee9d4432877ced2edd44e1866c5577ce18f29e646741b456b9
 @section: Section 2.1 (sigma actions on Q_2, reflected Gray spectrum)
 @quote: "$\sigma_a = (0\;1)(2\;3)$ is the \textbf{full Bit-0 hypercube matching} $x \mapsto x \oplus 1$ on $V(Q_2)$."
 @quote: "$\sigma_b|_{Q_2} = (1\;2)$ swaps the antipodal corners $1=01_2$ and $2=10_2$"
@@ -193,7 +193,7 @@ with Φ(r, c) = 4 g(r) + g(c), g = (0, 1, 3, 2), and 𝒯 the listed 16 torus co
 
 /-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
 @paper: paper/hypercube-gassmann.tex
-@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@sha256: cb69238995ec88ee9d4432877ced2edd44e1866c5577ce18f29e646741b456b9
 @section: Theorem 3.2 (thm:torus)
 @quote: "\Phi(r, c) = 4\,g(r) + g(c)."
 @quote: "\bigl(g(0), g(1), g(2), g(3)\bigr) = (0, 1, 3, 2)."
@@ -244,7 +244,7 @@ replaces P|_E by τ ∘ P|_E (left multiplication). In both cases sgn(P'|_E) = �
 
 /-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
 @paper: paper/hypercube-gassmann.tex
-@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@sha256: cb69238995ec88ee9d4432877ced2edd44e1866c5577ce18f29e646741b456b9
 @section: Lemma 4.2 (lem:splice-sign)
 @quote: "Let $\tau=(u\;v)$ with $u\neq v\in E$. Then $\tau M_i\tau$ is again a bipartite perfect matching, and"
 @quote: "\item splicing $M_1$ by $\tau$ replaces $P|_E$ by $P|_E\circ\tau$ (right multiplication);"
@@ -311,7 +311,7 @@ sgn(P|_E) = −(−1)^{|E|}; on Q_n, n ≥ 2, this is −1." -/
 
 /-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
 @paper: paper/hypercube-gassmann.tex
-@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@sha256: cb69238995ec88ee9d4432877ced2edd44e1866c5577ce18f29e646741b456b9
 @section: Theorem 4.3 (thm:ham-iff)
 @quote: "Let $M_1,M_2$ be bipartite perfect matchings with $|E|\ge 2$. Then $M_1\cup M_2$ is a single Hamiltonian cycle if and only if $P|_E$ is a single cycle whose support is all of $E$. In that case $\operatorname{sgn}(P|_E)=-(-1)^{|E|}$; on $Q_n$, $n\ge 2$, this is $-1$."
 -/
@@ -361,7 +361,7 @@ produces a Hamiltonian cycle." -/
 
 /-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
 @paper: paper/hypercube-gassmann.tex
-@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@sha256: cb69238995ec88ee9d4432877ced2edd44e1866c5577ce18f29e646741b456b9
 @section: Theorem 4.4 (thm:parity)
 @quote: "For $n\ge 3$, any sequence of elementary splices transforming $(M_1^{(0)},M_2^{(0)})$ into a Hamiltonian cycle of $Q_n$ has odd length. In particular, on $Q_4$ no sequence of four splices produces a Hamiltonian cycle."
 -/
@@ -403,7 +403,7 @@ parallel copies of C_4 into a (4,4,4,4) totally balanced Hamiltonian cycle of Q_
 
 /-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
 @paper: paper/hypercube-gassmann.tex
-@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@sha256: cb69238995ec88ee9d4432877ced2edd44e1866c5577ce18f29e646741b456b9
 @section: Theorems 4.5 and 4.6 (thm:five-minimal, thm:five-explicit)
 @quote: "Any sequence of elementary splices (in particular face-splices) transforming four parallel copies of $C_4$ into a $(4,4,4,4)$ totally balanced Hamiltonian cycle of $Q_4$ uses at least $5$ splices, and $5$ splices suffice"
 @quote: "0 \xrightarrow{4} 4 \xrightarrow{2} 6 \xrightarrow{8} 14 \xrightarrow{1} 15 \xrightarrow{8} 7 \xrightarrow{2} 5 \xrightarrow{4} 1 \xrightarrow{2} 3 \xrightarrow{1} 2 \xrightarrow{8} 10 \xrightarrow{1} 11 \xrightarrow{2} 9 \xrightarrow{4} 13 \xrightarrow{1} 12 \xrightarrow{4} 8 \xrightarrow{8} 0,"
@@ -502,7 +502,7 @@ Quote: the spectra (8,8,0,0), (6,8,2,0), (4,8,4,0), (2,8,4,2), (2,6,4,4), (4,4,4
 
 /-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
 @paper: paper/hypercube-gassmann.tex
-@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@sha256: cb69238995ec88ee9d4432877ced2edd44e1866c5577ce18f29e646741b456b9
 @section: Table 1 (tab:splices)
 @quote: "$(8,8,0,0)$ & $+1$"
 @quote: "$(6,8,2,0)$ & $-1$"
@@ -549,7 +549,7 @@ Q_{2^m}, and every sequence that does has length at least k_spec(2^m) + 1." -/
 
 /-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
 @paper: paper/hypercube-gassmann.tex
-@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@sha256: cb69238995ec88ee9d4432877ced2edd44e1866c5577ce18f29e646741b456b9
 @section: Theorem 5.1 (thm:general-parity), part 2
 @quote: "k_{\mathrm{spec}}(2^m) = \frac{n - 2}{2}\cdot\frac{2^n}{n}"
 @quote: "= (2^m - 2)\,2^{2^m - m - 1},"
@@ -624,7 +624,7 @@ Quote: "n divides 2^n if and only if n = 2^m"; Table 2: |E_n| = 8, 128, 32768; 2
 
 /-- Independent transcription of the paper statement (provenance below, checked by `scripts/verify-lock.sh`).
 @paper: paper/hypercube-gassmann.tex
-@sha256: 527d3ae724c05a62f26caea0df57cc752a7a753149e8cbd68eda2c0abbd45090
+@sha256: cb69238995ec88ee9d4432877ced2edd44e1866c5577ce18f29e646741b456b9
 @section: Section 5 opening and Table 2 (tab:general)
 @quote: "$n$ divides $2^n$ if and only if $n = 2^m$"
 @quote: "$2$ & $4$ & $8$ & $4$ & $4$ & even & $5$"
