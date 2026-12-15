@@ -138,4 +138,8 @@ theorem no_kSpec_splice_hamiltonian {α : Type*} [Fintype α] [DecidableEq α]
 theorem kSpec_values : kSpec 2 = 4 ∧ kSpec 3 = 96 ∧ kSpec 4 = 28672 := by
   decide
 
+/-- The lower bounds of Table 2: kSpec m + 1 is 5, 97, 28673 for m = 2, 3, 4. -/
+theorem kSpec_lower_bound_values : kSpec 2 + 1 = 5 ∧ kSpec 3 + 1 = 97 ∧ kSpec 4 + 1 = 28673 := by
+  decide
+
 end HypercubeGassmann.Stage3

@@ -20,16 +20,16 @@ pass anything. That is forbidden.
 | id | paper | what it says |
 | :--- | :--- | :--- |
 | `prop_2_2` | Proposition 2.2 | P = σaσb = (0 1 3 2)(4 5)(6), order 4, a (2,2)-balanced Hamiltonian 4-cycle on V(Q₂) |
-| `prop_dihedral` | Proposition 2.3 | σa² = σb² = 1, σaPσa = P⁻¹, ⟨σa,σb⟩ has exactly 8 elements (dihedral of order 8) |
+| `prop_dihedral` | Proposition 2.3 | σa² = σb² = 1, σaPσa = P⁻¹, the 8 listed words 1, P, P², P³, σa, σaP, σaP², σaP³ are pairwise distinct and are exactly ⟨σa,σb⟩ (dihedral of order 8) |
 | `sec_2_1` | Section 2.1 | σa is x ↦ x⊕1 on V(Q₂), σb swaps 1 and 2, the reflected Gray code of Q₄ has spectrum (8,4,2,2) |
 | `thm_torus` | Theorem 3.2 | the product-torus image is the explicit 16-cycle, Hamiltonian, totally balanced (4,4,4,4) |
-| `lem_splice_sign` | Lemma 4.2 | conjugating a matching by a transposition multiplies the return map by it and flips its sign |
+| `lem_splice_sign` | Lemma 4.2 | conjugating a matching by a transposition multiplies the return map by it and flips its sign; after k splices the sign is (−1)^k times the base sign |
 | `thm_ham_iff` | Theorem 4.3 | Hamiltonian iff the return map is a single cycle; sign −(−1)^|E|; −1 on Qₙ, n ≥ 2 |
 | `thm_parity` | Theorem 4.4 | any Hamiltonian outcome on Qₙ, n ≥ 3, has an odd number of splices; none with four on Q₄ |
-| `thm_five` | Theorems 4.5, 4.6 | at least 5 splices are needed on Q₄ and 5 suffice, with the paper's trace and return map |
+| `thm_five` | Theorems 4.5, 4.6 | at least 5 splices are needed on Q₄ and 5 suffice; for the paper's τ₁ = (0 5), τ₂ = (9 12), τ₃ = (6 15) on M₁ and τ₄ = (0 10), τ₅ = (12 15) on M₂: the closed forms of M₁, M₂, the Hamiltonian (4,4,4,4) union, the 16-cycle from 0 and P|_E |
 | `tab_splices` | Table 1 | spectra and signs after steps 0 to 5 |
-| `thm_general` | Theorem 5.1 (part 2) | k_spec(2^m) is even and every totally balanced Hamiltonian splice sequence has length ≥ k_spec(2^m)+1 |
-| `tab_general` | Section 5 and Table 2 | n ∣ 2ⁿ iff n = 2^m; |Eₙ|, 2ⁿ/n and k_spec values for Q₄, Q₈, Q₁₆ |
+| `thm_general` | Theorem 5.1 (parts 1 and 2) | every Hamiltonian outcome on Q_(2^m) has odd length; k_spec(2^m) is even and every totally balanced Hamiltonian splice sequence has length ≥ k_spec(2^m)+1 |
+| `tab_general` | Section 5 and Table 2 | n ∣ 2ⁿ iff n = 2^m; |Eₙ|, 2ⁿ/n and k_spec values and lower bounds k_spec+1 = 5, 97, 28673 for Q₄, Q₈, Q₁₆ |
 
 Each entry consists of
 
