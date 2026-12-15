@@ -7,6 +7,7 @@
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-a6ce39.svg)](https://orcid.org/0009-0006-7068-3718)
 [![Lean](https://img.shields.io/badge/Lean-v4.22.0-informational.svg)](lean-toolchain)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25140593.svg)](https://doi.org/10.5281/zenodo.25140593)
+[![Concept DOI](https://img.shields.io/badge/concept%20DOI-10.5281%2Fzenodo.25140592-blue.svg)](https://doi.org/10.5281/zenodo.25140592)
 
 Lean 4 formalization and manuscript for **Dihedral Involution Generation and Multi-Spliced Balanced Traversals on Hypercubes**
 by Benjamin Stanley Frohman (Independent Researcher, Texas, United States; ORCID [0009-0006-7068-3718](https://orcid.org/0009-0006-7068-3718)).
@@ -14,9 +15,20 @@ by Benjamin Stanley Frohman (Independent Researcher, Texas, United States; ORCID
 - Lean toolchain: `leanprover/lean4:v4.22.0` (pinned in [`lean-toolchain`](lean-toolchain))
 - Mathlib: `v4.22.0` (rev `79e94a093aff4a60fb1b1f92d9681e407124c2ca`, pinned in `lake-manifest.json`)
 - Zero `sorry` / `admit` / `native_decide` / custom `axiom`; every theorem depends only on `propext`, `Classical.choice`, `Quot.sound` (checked by [`VerifyAxioms.lean`](VerifyAxioms.lean) in CI).
-- DOI: [10.5281/zenodo.25140593](https://doi.org/10.5281/zenodo.25140593)
+- Published on Zenodo: [record 25140593](https://zenodo.org/records/25140593), version DOI [10.5281/zenodo.25140593](https://doi.org/10.5281/zenodo.25140593) (v1.0.0, 2026-12-15, built from commit `77c0528`); concept DOI [10.5281/zenodo.25140592](https://doi.org/10.5281/zenodo.25140592) (all versions)
 - Kernel replay: every module, plus `VerifyAxioms`, is re-checked in CI by [`lean4checker`](https://github.com/leanprover/lean4checker) (tag `v4.22.0`); the `lean-build-and-axioms` artifact carries `build.log`, `axioms.log`, `leanchecker.log`, `lake-manifest.json` and its sha256.
 - Paper source: [`paper/hypercube-gassmann.tex`](paper/hypercube-gassmann.tex) (PDF built by the `paper-pdf` workflow artifact).
+
+## Cite this version
+
+Benjamin Stanley Frohman, **Dihedral Involution Generation and Multi-Spliced Balanced Traversals on Hypercubes**
+(Lean 4 formalization and manuscript), version 1.0.0, 2026-12-15, Zenodo.
+
+- Version DOI: [10.5281/zenodo.25140593](https://doi.org/10.5281/zenodo.25140593)
+- Concept DOI (all versions): [10.5281/zenodo.25140592](https://doi.org/10.5281/zenodo.25140592)
+- Record: <https://zenodo.org/records/25140593>
+
+A machine-readable citation is in [`CITATION.cff`](CITATION.cff).
 
 ## Modules
 

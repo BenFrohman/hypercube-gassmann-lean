@@ -3,7 +3,9 @@ Traversals on Hypercubes
 Copyright (c) 2026 Benjamin Stanley Frohman
 ORCID: https://orcid.org/0009-0006-7068-3718
 Independent Researcher, Texas, United States
-DOI: https://doi.org/10.5281/zenodo.25140593
+Version DOI: https://doi.org/10.5281/zenodo.25140593 (v1.0.0, Zenodo record 25140593)
+Concept DOI (all versions): https://doi.org/10.5281/zenodo.25140592
+Publication date: 2026-12-15 (America/Chicago)
 
 Licensing:
 - Lean 4 source code (HypercubeGassmann.lean, HypercubeGassmann/*.lean,
