@@ -24,11 +24,11 @@ by Benjamin Stanley Frohman (Independent Researcher, Texas, United States; ORCID
 |---|---|---|---|
 | `HypercubeGassmann.lean` | `HypercubeGassmann` | Stage 1 (involution generation of C₄, order 4, dihedral group of order 8, reflected Gray spectrum) and Stage 2a (torus lift) | 36 |
 | `HypercubeGassmann/Stage2BalancedQ4.lean` | `HypercubeGassmann.Stage2` | Stage 2b (parity obstruction, explicit 5-splice (4,4,4,4) cycle) | 13 |
-| `HypercubeGassmann/Stage3GeneralParity.lean` | `HypercubeGassmann.Stage3` | Stage 3 (spectrum–parity barrier on every Q_{2^m}) | 8 |
-| `HypercubeGassmann/MinimalityBridge.lean` | `HypercubeGassmann.Bridge` | splice-to-permutation reduction, Hamiltonian return map, base sign, edge counting, end-to-end lower bound, exact minimum 5 on Q₄ | 43 |
+| `HypercubeGassmann/Stage3GeneralParity.lean` | `HypercubeGassmann.Stage3` | Stage 3 (spectrum–parity barrier on every Q_{2^m}) | 9 |
+| `HypercubeGassmann/MinimalityBridge.lean` | `HypercubeGassmann.Bridge` | splice-to-permutation reduction, Hamiltonian return map, base sign, edge counting, end-to-end lower bound, exact minimum 5 on Q₄ | 48 |
 | `HypercubeGassmann/Semantics.lean` | `HypercubeGassmann.Semantics` | Truth Gate lock: one independent transcription per paper claim, proved from the formal theorems (11 entries) | 33 |
 
-**133 theorems** in total, each printed as `[PASS]` by `VerifyAxioms.lean`, which then prints `#print axioms` for the headline theorems of every module. The lock entries are listed in [`truth-gate.lock.json`](truth-gate.lock.json).
+**139 theorems** in total, each printed as `[PASS]` by `VerifyAxioms.lean`, which then prints `#print axioms` for the headline theorems of every module. The lock entries are listed in [`truth-gate.lock.json`](truth-gate.lock.json).
 
 ## Results
 
