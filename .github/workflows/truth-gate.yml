@@ -1,0 +1,32 @@
+# Copyright (c) 2026 Benjamin Stanley Frohman. Released under Apache 2.0 license.
+name: Truth Gate
+
+# Red on: a failed lake build, a missing or aliased semantics lock, an rfl correspondence,
+# sorry/admit/native_decide/axiom, nonstandard axioms, a statement or paper hash mismatch, an
+# unrecorded approval (--require-approval), or a labelled theorem of the paper with no lock entry.
+# See TRUTH_GATE.md.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  truth-gate:
+    name: Truth Gate (semantics lock)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan (toolchain from lean-toolchain)
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          bash elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify lock
+        run: bash scripts/verify-lock.sh --require-approval
